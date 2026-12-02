@@ -17,11 +17,11 @@ typedef struct Screen
     void (*cleanup)();
 } Screen;
 
-typedef enum
+typedef enum ScreenType
 {
     SCREEN_START,
     SCREEN_GAME,
-    _TOTAL_
+    SCREEN_TOTAL_
 } ScreenType;
 
 Screen ScreenStart_Create(void);

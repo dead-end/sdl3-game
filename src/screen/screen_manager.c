@@ -9,10 +9,9 @@
 typedef struct ScreenManager
 {
     int current;
-    // TODO: check if next is < 0
     bool change;
     int next;
-    Screen screens[_TOTAL_];
+    Screen screens[SCREEN_TOTAL_];
 } ScreenManager;
 
 static ScreenManager *sm = NULL;
@@ -22,6 +21,8 @@ static ScreenManager *sm = NULL;
  */
 static void _register_screen(ScreenType type, Screen screen)
 {
+    SDL_assert(type < SCREEN_TOTAL_);
+
     sm->screens[type] = screen;
 }
 
@@ -32,6 +33,8 @@ static void _register_screen(ScreenType type, Screen screen)
  */
 void sm_change_screen(ScreenType next)
 {
+    SDL_assert(next < SCREEN_TOTAL_);
+
     sm->next = next;
     sm->change = true;
 }
