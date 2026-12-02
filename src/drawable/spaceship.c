@@ -62,7 +62,8 @@ static SDL_AppResult _event(GameState *gs, SDL_Event *event)
                 .x = event->motion.x,
                 .y = event->motion.y};
 
-            SDL_Point p = field_from_pixel(gs, &m);
+            SDL_Point p;
+            field_from_pixel(gs, &m, &p);
 
             SDL_Log("field: %d / %d mouse: %f / %f", p.x, p.y, m.x, m.y);
         }

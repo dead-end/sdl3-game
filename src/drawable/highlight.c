@@ -139,7 +139,8 @@ static SDL_AppResult _event(GameState *gs, SDL_Event *event)
             .x = event->motion.x,
             .y = event->motion.y};
 
-        SDL_Point p = field_from_pixel(gs, &m);
+        SDL_Point p;
+        field_from_pixel(gs, &m, &p);
         if (field_is_valid(gs, &p))
         {
             _current.x = p.x;

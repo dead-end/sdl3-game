@@ -25,17 +25,17 @@ typedef struct DCube
 /**
  * axial coordinates to offset coordinates
  */
-static SDL_Point _axial_2_Off(const SDL_Point hex)
+// TODO: pointer: hex
+static void _axial_2_Off(const SDL_Point hex, SDL_Point *field)
 {
-    return (SDL_Point){
-        .x = hex.x,
-        .y = hex.y + (hex.x - (hex.x % 2)) / 2,
-    };
+    field->x = hex.x;
+    field->y = hex.y + (hex.x - (hex.x % 2)) / 2;
 };
 
 /**
  * cube coordinates to axial coordinates
  */
+// TODO: pointer: cube and result
 static SDL_Point _cube_2_axial(const Cube cube)
 {
     return (SDL_Point){
@@ -47,6 +47,7 @@ static SDL_Point _cube_2_axial(const Cube cube)
 /**
  * axial coordinates to cube coordinates
  */
+// TODO: pointer
 static DCube _axial_2_cube(const SDL_FPoint fAxial)
 {
     return (DCube){
@@ -59,6 +60,7 @@ static DCube _axial_2_cube(const SDL_FPoint fAxial)
 /**
  * Round cube coordinates to the next
  */
+// TODO: pointer
 static Cube _cube_round(const DCube dCube)
 {
     int q = SDL_round(dCube.q);
@@ -88,6 +90,7 @@ static Cube _cube_round(const DCube dCube)
 /**
  * The function does the rounding.
  */
+// TODO: pointer
 static SDL_Point _axial_round(SDL_FPoint fAxial)
 {
     return _cube_2_axial(_cube_round(_axial_2_cube(fAxial)));
@@ -100,8 +103,7 @@ static SDL_Point _axial_round(SDL_FPoint fAxial)
  *
  * See: https://www.redblobgames.com/grids/hexagons/
  */
-// TODO: Return value by ref?
-SDL_Point field_from_pixel(const GameState *gs, const SDL_FPoint *mouseRel)
+void field_from_pixel(const GameState *gs, const SDL_FPoint *mouseRel, SDL_Point *field)
 {
     //
     // The function is called with the mouse position relative to the camera.
@@ -122,5 +124,5 @@ SDL_Point field_from_pixel(const GameState *gs, const SDL_FPoint *mouseRel)
         .y = ((-1.0 / 3.0) * mouseAbs.x + (SQRT_D_3 / 3.0) * mouseAbs.y) / gs->size,
     };
 
-    return _axial_2_Off(_axial_round(fAxial));
+    _axial_2_Off(_axial_round(fAxial), field);
 }
