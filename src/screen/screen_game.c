@@ -59,22 +59,7 @@ static SDL_AppResult _init(SDL_Renderer *renderer)
     _state->drawables[5] = Spaceship_Create();
     _state->drawables[6] = Ui_Create();
 
-    //
-    // Delegate the init call
-    //
-    for (int i = 0; i < NUM_DRAWABLES; i++)
-    {
-        if (_state->drawables[i].init)
-        {
-            result = _state->drawables[i].init(&_state->gs);
-            if (result != SDL_APP_CONTINUE)
-            {
-                return result;
-            }
-        }
-    }
-
-    return SDL_APP_CONTINUE;
+    return drawable_init(&_state->gs, _state->drawables, NUM_DRAWABLES);
 }
 
 /**
@@ -104,24 +89,7 @@ static SDL_AppResult _event(SDL_Event *event)
         break;
     }
 
-    //
-    // Delegate the event
-    //
-    SDL_AppResult result;
-
-    for (int i = 0; i < NUM_DRAWABLES; i++)
-    {
-        if (_state->drawables[i].event)
-        {
-            result = _state->drawables[i].event(&_state->gs, event);
-            if (result != SDL_APP_CONTINUE)
-            {
-                return result;
-            }
-        }
-    }
-
-    return SDL_APP_CONTINUE;
+    return drawable_event(&_state->gs, _state->drawables, NUM_DRAWABLES, event);
 }
 
 /**
@@ -129,21 +97,7 @@ static SDL_AppResult _event(SDL_Event *event)
  */
 static SDL_AppResult _update(double delta_time)
 {
-    SDL_AppResult result;
-
-    for (int i = 0; i < NUM_DRAWABLES; i++)
-    {
-        if (_state->drawables[i].update)
-        {
-            result = _state->drawables[i].update(&_state->gs, delta_time);
-            if (result != SDL_APP_CONTINUE)
-            {
-                return result;
-            }
-        }
-    }
-
-    return SDL_APP_CONTINUE;
+    return drawable_update(&_state->gs, _state->drawables, NUM_DRAWABLES, delta_time);
 }
 
 /**
@@ -151,21 +105,7 @@ static SDL_AppResult _update(double delta_time)
  */
 static SDL_AppResult _render()
 {
-    SDL_AppResult result;
-
-    for (int i = 0; i < NUM_DRAWABLES; i++)
-    {
-        if (_state->drawables[i].render)
-        {
-            result = _state->drawables[i].render(&_state->gs);
-            if (result != SDL_APP_CONTINUE)
-            {
-                return result;
-            }
-        }
-    }
-
-    return SDL_APP_CONTINUE;
+    return drawable_render(&_state->gs, _state->drawables, NUM_DRAWABLES);
 }
 
 /**
@@ -180,13 +120,7 @@ static void _cleanup()
         return;
     }
 
-    for (int i = 0; i < NUM_DRAWABLES; i++)
-    {
-        if (_state->drawables[i].cleanup)
-        {
-            _state->drawables[i].cleanup();
-        }
-    }
+    drawable_cleanup(_state->drawables, NUM_DRAWABLES);
 
     //
     // The fields are allocated separately
