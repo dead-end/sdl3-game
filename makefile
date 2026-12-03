@@ -26,6 +26,7 @@ SRC_FILES = src/main.c \
             src/screen/screen_manager.c \
             src/screen/screen_start.c \
 			src/screen/screen_game.c \
+            src/drawable/drawable.c \
             src/drawable/camera.c \
             src/drawable/background.c \
             src/drawable/stars.c \

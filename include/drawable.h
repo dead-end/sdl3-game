@@ -32,4 +32,14 @@ Drawable Highlight_Create();
 
 Drawable Ui_Create();
 
+SDL_AppResult drawable_init(GameState *gs, const Drawable drawables[], const int num);
+
+SDL_AppResult drawable_event(GameState *gs, const Drawable drawables[], const int num, SDL_Event *event);
+
+SDL_AppResult drawable_update(GameState *gs, const Drawable drawables[], const int num, double delta_time);
+
+SDL_AppResult drawable_render(GameState *gs, const Drawable drawables[], const int num);
+
+void drawable_cleanup(const Drawable drawables[], const int num);
+
 #endif

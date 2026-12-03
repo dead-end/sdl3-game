@@ -1,0 +1,100 @@
+#include "game_state.h"
+#include "drawable.h"
+
+/**
+ * Delegate the init call
+ */
+SDL_AppResult drawable_init(GameState *gs, const Drawable drawables[], const int num)
+{
+    SDL_AppResult result;
+
+    for (int i = 0; i < num; i++)
+    {
+        if (drawables[i].init)
+        {
+            result = drawables[i].init(gs);
+            if (result != SDL_APP_CONTINUE)
+            {
+                return result;
+            }
+        }
+    }
+    return SDL_APP_CONTINUE;
+}
+
+/**
+ * Delegate the event call
+ */
+SDL_AppResult drawable_event(GameState *gs, const Drawable drawables[], const int num, SDL_Event *event)
+{
+    SDL_AppResult result;
+
+    for (int i = 0; i < num; i++)
+    {
+        if (drawables[i].event)
+        {
+            result = drawables[i].event(gs, event);
+            if (result != SDL_APP_CONTINUE)
+            {
+                return result;
+            }
+        }
+    }
+    return SDL_APP_CONTINUE;
+}
+
+/**
+ * Delegate the update call
+ */
+SDL_AppResult drawable_update(GameState *gs, const Drawable drawables[], const int num, double delta_time)
+{
+    SDL_AppResult result;
+
+    for (int i = 0; i < num; i++)
+    {
+        if (drawables[i].update)
+        {
+            result = drawables[i].update(gs, delta_time);
+            if (result != SDL_APP_CONTINUE)
+            {
+                return result;
+            }
+        }
+    }
+    return SDL_APP_CONTINUE;
+}
+
+/**
+ * Delegate the render call
+ */
+SDL_AppResult drawable_render(GameState *gs, const Drawable drawables[], const int num)
+{
+    SDL_AppResult result;
+
+    for (int i = 0; i < num; i++)
+    {
+        if (drawables[i].render)
+        {
+            result = drawables[i].render(gs);
+            if (result != SDL_APP_CONTINUE)
+            {
+                return result;
+            }
+        }
+    }
+    return SDL_APP_CONTINUE;
+}
+
+/**
+ * Delegate the cleanup call
+ */
+void drawable_cleanup(const Drawable drawables[], const int num)
+{
+    for (int i = 0; i < num; i++)
+    {
+        if (drawables[i].cleanup)
+        {
+            drawables[i].cleanup();
+        }
+    }
+}
