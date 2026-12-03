@@ -21,7 +21,7 @@ typedef enum ScreenType
 {
     SCREEN_START,
     SCREEN_GAME,
-    SCREEN_TOTAL_
+    SCREEN_COUNT
 } ScreenType;
 
 Screen ScreenStart_Create(void);
