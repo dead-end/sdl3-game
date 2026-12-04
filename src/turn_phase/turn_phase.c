@@ -30,17 +30,6 @@ static SDL_AppResult _init(GameState *gs)
         return SDL_APP_FAILURE;
     }
 
-    /*
-        for (int i = 0; i < TURN_PHASE_COUNT; i++)
-        {
-            _turn_phases[i] = SDL_calloc(1, sizeof(Drawable));
-            if (_turn_phases[i] == NULL)
-            {
-                SDL_Log("Unable to allocate Drawable: %s", SDL_GetError());
-                return SDL_APP_FAILURE;
-            }
-        }*/
-
     //
     // Create the phases
     //
