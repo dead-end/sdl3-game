@@ -74,6 +74,7 @@ typedef struct GameState
     Uint32 pixelFormat;
 
     SDL_FRect camera;
+    SDL_FRect ui;
 
     float board_w;
     float board_h;

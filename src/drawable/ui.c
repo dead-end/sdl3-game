@@ -4,8 +4,6 @@
 #include "move_seq.h"
 #include "spaceship.h"
 
-static SDL_FRect _ui_frect;
-
 #define NUM_BTN 6
 static Button _buttons[NUM_BTN];
 
@@ -78,10 +76,10 @@ static SDL_AppResult _init(GameState *gs)
         return SDL_APP_FAILURE;
     }
 
-    _ui_frect.x = gs->camera.w;
-    _ui_frect.y = 0;
-    _ui_frect.w = w - gs->camera.w;
-    _ui_frect.h = h;
+    gs->ui.x = gs->camera.w;
+    gs->ui.y = 0;
+    gs->ui.w = w - gs->camera.w;
+    gs->ui.h = h;
 
     result = btn_init_ctx(gs->renderer, BTN_W, BTN_H, &_btn_ctx);
     if (result != SDL_APP_CONTINUE)
@@ -89,7 +87,7 @@ static SDL_AppResult _init(GameState *gs)
         return result;
     }
 
-    _setup_move_btns(gs, &_ui_frect);
+    _setup_move_btns(gs, &gs->ui);
 
     return SDL_APP_CONTINUE;
 }
@@ -103,7 +101,7 @@ static SDL_AppResult _render(GameState *gs)
         return SDL_APP_FAILURE;
     }
 
-    if (!SDL_RenderFillRect(gs->renderer, &_ui_frect))
+    if (!SDL_RenderFillRect(gs->renderer, &gs->ui))
     {
         SDL_Log("SDL_RenderFillRect: %s", SDL_GetError());
         return SDL_APP_FAILURE;
