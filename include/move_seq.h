@@ -1,9 +1,8 @@
 #ifndef MOVE_SEQ_H
 #define MOVE_SEQ_H
 
+#include "game_types.h"
 #include "move.h"
-#include "pose.h"
-#include "sprite.h"
 
 typedef enum EMoveType
 {

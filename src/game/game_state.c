@@ -1,6 +1,5 @@
-#include <SDL3/SDL.h>
-
-#include "game_state.h"
+#include "game_types.h"
+#include "utils.h"
 
 /**
  * The method initializes the GameState.

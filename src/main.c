@@ -3,7 +3,6 @@
 #include <emscripten.h>
 
 #include <stdio.h>
-#include <stdbool.h>
 
 #include "screen_manager.h"
 #include "log.h"

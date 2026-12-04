@@ -2,7 +2,6 @@
 
 #include "game_state.h"
 #include "field.h"
-#include "sprite.h"
 
 /**
  * The function initializes the sprite.

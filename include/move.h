@@ -1,8 +1,6 @@
 #ifndef MOVE_H
 #define MOVE_H
 
-#include <SDL3/SDL.h>
-
 #include "game_state.h"
 
 typedef enum EDirection
