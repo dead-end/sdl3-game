@@ -1,12 +1,10 @@
-#include <SDL3/SDL.h>
-
-#include "screen_manager.h"
-#include "screen.h"
-#include "drawable.h"
 #include "game_state.h"
+#include "screen_manager.h"
+#include "drawable.h"
+#include "turn_phase.h"
 #include "field.h"
 
-#define NUM_DRAWABLES 7
+#define NUM_DRAWABLES 8
 
 // TODO: maybe we can store the parameter separately.
 typedef struct State
@@ -58,6 +56,7 @@ static SDL_AppResult _init(SDL_Renderer *renderer)
     _state->drawables[4] = Highlight_Create();
     _state->drawables[5] = Spaceship_Create();
     _state->drawables[6] = Ui_Create();
+    _state->drawables[7] = turn_phase_create();
 
     return drawable_init(&_state->gs, _state->drawables, NUM_DRAWABLES);
 }
@@ -111,7 +110,7 @@ static SDL_AppResult _render()
 /**
  * Cleanup function to free the screen state.
  */
-static void _cleanup()
+static void _cleanup(GameState *gs)
 {
     SDL_Log("GameScreen: cleanup");
 
@@ -120,7 +119,7 @@ static void _cleanup()
         return;
     }
 
-    drawable_cleanup(_state->drawables, NUM_DRAWABLES);
+    drawable_cleanup(gs, _state->drawables, NUM_DRAWABLES);
 
     //
     // The fields are allocated separately

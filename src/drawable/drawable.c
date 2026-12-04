@@ -87,13 +87,13 @@ SDL_AppResult drawable_render(GameState *gs, const Drawable drawables[], const i
 /**
  * Delegate the cleanup call
  */
-void drawable_cleanup(const Drawable drawables[], const int num)
+void drawable_cleanup(GameState *gs, const Drawable drawables[], const int num)
 {
     for (int i = 0; i < num; i++)
     {
         if (drawables[i].cleanup)
         {
-            drawables[i].cleanup();
+            drawables[i].cleanup(gs);
         }
     }
 }
