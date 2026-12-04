@@ -5,10 +5,10 @@
 
 Drawable turn_phase_create();
 
-Drawable ts_planning_create();
+Drawable tp_planning_create();
 
-Drawable ts_moving_create();
+Drawable tp_moving_create();
 
-Drawable ts_shooting_create();
+Drawable tp_shooting_create();
 
 #endif

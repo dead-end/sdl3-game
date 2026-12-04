@@ -1,4 +1,5 @@
-#include <SDL3/SDL.h>
+#include "game_types.h"
+#include "pose.h"
 
 #include "drawable.h"
 #include "field.h"
@@ -7,19 +8,18 @@
 
 static MoveSeq _move_seq = {0};
 
-typedef struct Starship
-{
-    Pose pose;
-    Sprite sprite;
-} Starship;
+static Sprite _sprite;
 
-static Starship _starship;
+static int _current = 0;
 
+/**
+ * The callback function for the movement ui for the current spaceship.
+ */
 void spaceship_move(GameState *gs, const EMoveType *move)
 {
     if (!_move_seq.is_moving)
     {
-        move_seq_setup(gs, move, &_starship.pose, &_starship.sprite, &_move_seq);
+        move_seq_setup(gs, move, &gs->starships[_current].pose, &gs->starships[_current].sprite, &_move_seq);
     }
 }
 
@@ -29,22 +29,47 @@ void spaceship_move(GameState *gs, const EMoveType *move)
 static SDL_AppResult _init(GameState *gs)
 {
 
-    const SDL_AppResult result = sprite_init(gs, &_starship.sprite, "assets/spaceship.png", 4, 0.15);
+    const SDL_AppResult result = sprite_init(gs, &_sprite, "assets/spaceship.png", 4, 0.15);
     if (result != SDL_APP_CONTINUE)
     {
         return result;
     }
 
-    pose_setup(&_starship.pose, 5, 5, 0);
+    gs->num_starships = 2;
 
-    sprite_on_field(gs, &_starship.pose, &_starship.sprite);
+    gs->starships = SDL_calloc(gs->num_starships, sizeof(Starship));
+    if (!gs->starships)
+    {
+        SDL_Log("Unable to allocate stars!");
+        return SDL_APP_FAILURE;
+    }
+
+    gs->starships[0].sprite = _sprite;
+    pose_setup(&gs->starships[0].pose, 5, 5, 0);
+    sprite_on_field(gs, &gs->starships[0].pose, &gs->starships[0].sprite);
+
+    gs->starships[1].sprite = _sprite;
+    pose_setup(&gs->starships[1].pose, 6, 6, 1);
+    sprite_on_field(gs, &gs->starships[1].pose, &gs->starships[1].sprite);
 
     return SDL_APP_CONTINUE;
 }
 
-static void _cleanup()
+static void _cleanup(GameState *gs)
 {
-    sprite_cleanup(&_starship.sprite);
+    //
+    // Cleanup the spaceships
+    //
+    if (gs->starships)
+    {
+        SDL_free(gs->starships);
+        gs->starships = NULL;
+    }
+
+    //
+    // Cleanup the sprite
+    //
+    sprite_cleanup(&_sprite);
 }
 
 /**
@@ -75,19 +100,55 @@ static SDL_AppResult _event(GameState *gs, SDL_Event *event)
 
 static SDL_AppResult _update(GameState *gs, double delta_time)
 {
-    sprite_update(&_starship.sprite, delta_time);
+    //
+    // The sprite update selects the current part of the texture
+    //
+    for (int i = 0; i < gs->num_starships; i++)
+    {
+        sprite_update(&gs->starships[i].sprite, delta_time);
+    }
 
+    //
+    // If a spaceship is moving, we need the new position
+    //
+    SDL_AppResult result;
     if (_move_seq.is_moving)
     {
-        return move_seq_update(gs, delta_time, &_move_seq);
+        result = move_seq_update(gs, delta_time, &_move_seq);
+        if (result != SDL_APP_CONTINUE)
+        {
+            return result;
+        }
+
+        //
+        // If we finished moving we go to the next spaceship
+        //
+        if (!_move_seq.is_moving)
+        {
+            _current = (_current + 1) % gs->num_starships;
+        }
     }
 
     return SDL_APP_CONTINUE;
 }
 
+/**
+ * The function renders the sprites of the spaceship.
+ */
 static SDL_AppResult _render(GameState *gs)
 {
-    return sprite_render(gs, &_starship.sprite);
+    SDL_AppResult result;
+
+    for (int i = 0; i < gs->num_starships; i++)
+    {
+        result = sprite_render(gs, &gs->starships[i].sprite);
+        if (result != SDL_APP_CONTINUE)
+        {
+            return result;
+        }
+    }
+
+    return SDL_APP_CONTINUE;
 }
 
 Drawable Spaceship_Create()
