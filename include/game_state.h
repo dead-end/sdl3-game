@@ -3,6 +3,16 @@
 
 #include <SDL3/SDL.h>
 
+#include "turn_phase.h"
+#include "pose.h"
+#include "sprite.h"
+
+typedef struct Starship
+{
+    Pose pose;
+    Sprite sprite;
+} Starship;
+
 /**
  * The definition of the field.
  *
@@ -67,6 +77,11 @@ typedef struct GameState
     Field **field;
 
     SDL_FPoint field_origin;
+
+    TurnPhase current_turn_phase;
+
+    int num_starships;
+    Starship starships[];
 } GameState;
 
 #define SQRT_D_3 1.7320508075688772935

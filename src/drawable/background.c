@@ -1,5 +1,3 @@
-#include <SDL3/SDL.h>
-
 #include "drawable.h"
 
 static SDL_Texture *_texture = NULL;

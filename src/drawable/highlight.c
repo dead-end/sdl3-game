@@ -1,6 +1,3 @@
-#include <SDL3/SDL.h>
-
-#include "game_state.h"
 #include "drawable.h"
 #include "field.h"
 

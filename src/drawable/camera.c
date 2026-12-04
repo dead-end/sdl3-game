@@ -1,5 +1,3 @@
-#include <SDL3/SDL.h>
-
 #include "drawable.h"
 
 static bool _is_dragging = false;

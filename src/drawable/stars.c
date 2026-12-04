@@ -1,5 +1,3 @@
-#include <SDL3/SDL.h>
-
 #include "drawable.h"
 
 #define MAX_SIZE 2
