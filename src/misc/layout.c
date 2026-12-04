@@ -26,6 +26,8 @@ void layout_grid_item(const LayoutGrid *grid, const SDL_FPoint *grid_pos, const 
  */
 void layout_text_frect(const SDL_FRect *rect, const char *text, const int char_w, const int char_h, SDL_FPoint *pos)
 {
+    SDL_assert(text != NULL);
+
     pos->x = rect->x + (rect->w - SDL_strlen(text) * char_w) / 2.0f;
     pos->y = rect->y + (rect->h - char_h) / 2.0f;
 }

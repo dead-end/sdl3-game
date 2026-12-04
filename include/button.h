@@ -33,8 +33,8 @@ extern const SDL_Color BTN_COLOR_FG;
 
 extern const SDL_Color BTN_COLOR_BG;
 
-SDL_AppResult btn_setup(Button *btn, const ButtonCtx *btn_ctx, const char *text, const int w, const int h,
-                        BtnCallback *callback, void *data1, void *data2);
+void btn_setup(Button *btn, const ButtonCtx *btn_ctx, const char *text, const int w, const int h,
+               BtnCallback *callback, void *data1, void *data2);
 
 void btn_pos(Button *btn, const SDL_FPoint *pos);
 

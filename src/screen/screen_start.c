@@ -84,18 +84,10 @@ static SDL_AppResult _init(SDL_Renderer *renderer)
     //
     // Set the buttons
     //
-    result = btn_setup(&_state->btn_start, &_state->btn_ctx, "Start", BTN_W, BTN_H, _callback, PTR_FROM_INT(BTN_START), NULL);
-    if (result != SDL_APP_CONTINUE)
-    {
-        return result;
-    }
+    btn_setup(&_state->btn_start, &_state->btn_ctx, "Start", BTN_W, BTN_H, _callback, PTR_FROM_INT(BTN_START), NULL);
     btn_pos(&_state->btn_start, &(SDL_FPoint){100, 10});
 
-    result = btn_setup(&_state->btn_quit, &_state->btn_ctx, "Quit", BTN_W, BTN_H, _callback, PTR_FROM_INT(BTN_QUIT), NULL);
-    if (result != SDL_APP_CONTINUE)
-    {
-        return result;
-    }
+    btn_setup(&_state->btn_quit, &_state->btn_ctx, "Quit", BTN_W, BTN_H, _callback, PTR_FROM_INT(BTN_QUIT), NULL);
     btn_pos(&_state->btn_quit, &(SDL_FPoint){100, 100});
 
     return SDL_APP_CONTINUE;

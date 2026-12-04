@@ -57,8 +57,8 @@ SDL_AppResult btn_init_ctx(SDL_Renderer *renderer, const int w, const int h, But
 /**
  * The function initializes the button. It does not set the position.
  */
-SDL_AppResult btn_setup(Button *btn, const ButtonCtx *btn_ctx, const char *text, const int w, const int h,
-                        BtnCallback *callback, void *data1, void *data2)
+void btn_setup(Button *btn, const ButtonCtx *btn_ctx, const char *text, const int w, const int h,
+               BtnCallback *callback, void *data1, void *data2)
 {
     btn->ctx = btn_ctx;
     btn->data1 = data1;
@@ -67,16 +67,10 @@ SDL_AppResult btn_setup(Button *btn, const ButtonCtx *btn_ctx, const char *text,
     btn->callback = callback;
     btn->mouse = false;
 
-    if (w > btn->ctx->texture_nl->w || h > btn->ctx->texture_nl->h)
-    {
-        SDL_Log("Invalid button sizes!");
-        return SDL_APP_FAILURE;
-    }
+    SDL_assert(w <= btn->ctx->texture_nl->w && h <= btn->ctx->texture_nl->h);
 
     btn->rect.w = w;
     btn->rect.h = h;
-
-    return SDL_APP_CONTINUE;
 }
 
 /**

@@ -1,5 +1,3 @@
-
-
 #include "game_state.h"
 #include "drawable.h"
 
