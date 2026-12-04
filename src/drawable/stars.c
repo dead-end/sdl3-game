@@ -91,8 +91,10 @@ static SDL_AppResult _init(GameState *gs)
 /**
  * The function frees the memory.
  */
-static void _cleanup()
+static void _cleanup(GameState *gs)
 {
+    (void)gs;
+
     if (_stars)
     {
         SDL_free(_stars);

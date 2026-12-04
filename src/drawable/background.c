@@ -125,8 +125,10 @@ static SDL_AppResult _render(GameState *gs)
 /**
  * The function frees the texture.
  */
-static void _cleanup()
+static void _cleanup(GameState *gs)
 {
+    (void)gs;
+
     if (_texture)
     {
         SDL_DestroyTexture(_texture);

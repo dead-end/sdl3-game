@@ -116,8 +116,10 @@ static SDL_AppResult _init(GameState *gs)
 /**
  * The function cleanups the texture.
  */
-static void _cleanup()
+static void _cleanup(GameState *gs)
 {
+    (void)gs;
+
     if (_texture != NULL)
     {
         SDL_DestroyTexture(_texture);
