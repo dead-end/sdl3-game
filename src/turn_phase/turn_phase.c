@@ -45,20 +45,7 @@ static SDL_AppResult _init(GameState *gs)
     //
     // Call the init function on the phases.
     //
-    SDL_AppResult result;
-    for (int i = 0; i < TURN_PHASE_COUNT; i++)
-    {
-        if (_turn_phases[i].init)
-        {
-            result = _turn_phases[i].init(gs);
-            if (result != SDL_APP_CONTINUE)
-            {
-                return result;
-            }
-        }
-    }
-
-    return SDL_APP_CONTINUE;
+    return drawable_init(gs, _turn_phases, TURN_PHASE_COUNT);
 }
 
 /**
@@ -71,13 +58,7 @@ static void _cleanup(GameState *gs)
         return;
     }
 
-    for (int i = 0; i < TURN_PHASE_COUNT; i++)
-    {
-        if (_turn_phases[i].cleanup != NULL)
-        {
-            _turn_phases[i].cleanup(gs);
-        }
-    }
+    drawable_cleanup(gs, _turn_phases, TURN_PHASE_COUNT);
 
     SDL_free(_turn_phases);
     _turn_phases = NULL;
@@ -88,11 +69,7 @@ static void _cleanup(GameState *gs)
  */
 static SDL_AppResult _event(GameState *gs, SDL_Event *event)
 {
-    if (_turn_phases[gs->current_turn_phase].event)
-    {
-        return _turn_phases[gs->current_turn_phase].event(gs, event);
-    }
-    return SDL_APP_CONTINUE;
+    return drawable_event(gs, _turn_phases, TURN_PHASE_COUNT, event);
 }
 
 /**
@@ -100,11 +77,7 @@ static SDL_AppResult _event(GameState *gs, SDL_Event *event)
  */
 static SDL_AppResult _update(GameState *gs, const double delta_time)
 {
-    if (_turn_phases[gs->current_turn_phase].update)
-    {
-        return _turn_phases[gs->current_turn_phase].update(gs, delta_time);
-    }
-    return SDL_APP_CONTINUE;
+    return drawable_update(gs, _turn_phases, TURN_PHASE_COUNT, delta_time);
 }
 
 /**
@@ -112,11 +85,7 @@ static SDL_AppResult _update(GameState *gs, const double delta_time)
  */
 static SDL_AppResult _render(GameState *gs)
 {
-    if (_turn_phases[gs->current_turn_phase].render)
-    {
-        return _turn_phases[gs->current_turn_phase].render(gs);
-    }
-    return SDL_APP_CONTINUE;
+    return drawable_render(gs, _turn_phases, TURN_PHASE_COUNT);
 }
 
 /**
