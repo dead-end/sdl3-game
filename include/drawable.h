@@ -25,6 +25,6 @@ SDL_AppResult drawable_update(GameState *gs, const Drawable drawables[], const i
 
 SDL_AppResult drawable_render(GameState *gs, const Drawable drawables[], const int num);
 
-void drawable_cleanup(const Drawable drawables[], const int num);
+void drawable_cleanup(GameState *gs, const Drawable drawables[], const int num);
 
 #endif
