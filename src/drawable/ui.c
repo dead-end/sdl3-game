@@ -27,7 +27,7 @@ static void _setup_move_btns(GameState *gs, const SDL_FRect *container)
 {
 
     SDL_FPoint grid_pos;
-    SDL_FPoint pos;
+    SDL_FPoint btn_pos;
 
     LayoutGrid grid = {
         .num_item_x = 3,
@@ -40,28 +40,28 @@ static void _setup_move_btns(GameState *gs, const SDL_FRect *container)
     layout_grid_center(&grid, container, &grid_pos);
 
     btn_setup(&_buttons[0], &_btn_ctx, "L", BTN_W, BTN_H, _callback, gs, (void *)MOVE_SEQ_LEFT);
-    layout_grid_item(&grid, &grid_pos, 0, 0, &pos);
-    btn_pos(&_buttons[0], &pos);
+    layout_grid_item(&grid, &grid_pos, 0, 0, &btn_pos);
+    btn_set_pos(&_buttons[0], &btn_pos);
 
     btn_setup(&_buttons[1], &_btn_ctx, "F", BTN_W, BTN_H, _callback, gs, (void *)MOVE_SEQ_FORWARD);
-    layout_grid_item(&grid, &grid_pos, 1, 0, &pos);
-    btn_pos(&_buttons[1], &pos);
+    layout_grid_item(&grid, &grid_pos, 1, 0, &btn_pos);
+    btn_set_pos(&_buttons[1], &btn_pos);
 
     btn_setup(&_buttons[2], &_btn_ctx, "R", BTN_W, BTN_H, _callback, gs, (void *)MOVE_SEQ_RIGHT);
-    layout_grid_item(&grid, &grid_pos, 2, 0, &pos);
-    btn_pos(&_buttons[2], &pos);
+    layout_grid_item(&grid, &grid_pos, 2, 0, &btn_pos);
+    btn_set_pos(&_buttons[2], &btn_pos);
 
     btn_setup(&_buttons[3], &_btn_ctx, "HL", BTN_W, BTN_H, _callback, gs, (void *)MOVE_SEQ_HARD_LEFT);
-    layout_grid_item(&grid, &grid_pos, 0, 1, &pos);
-    btn_pos(&_buttons[3], &pos);
+    layout_grid_item(&grid, &grid_pos, 0, 1, &btn_pos);
+    btn_set_pos(&_buttons[3], &btn_pos);
 
     btn_setup(&_buttons[4], &_btn_ctx, "T", BTN_W, BTN_H, _callback, gs, (void *)MOVE_SEQ_TURN);
-    layout_grid_item(&grid, &grid_pos, 1, 1, &pos);
-    btn_pos(&_buttons[4], &pos);
+    layout_grid_item(&grid, &grid_pos, 1, 1, &btn_pos);
+    btn_set_pos(&_buttons[4], &btn_pos);
 
     btn_setup(&_buttons[5], &_btn_ctx, "HR", BTN_W, BTN_H, _callback, gs, (void *)MOVE_SEQ_HARD_RIGHT);
-    layout_grid_item(&grid, &grid_pos, 2, 1, &pos);
-    btn_pos(&_buttons[5], &pos);
+    layout_grid_item(&grid, &grid_pos, 2, 1, &btn_pos);
+    btn_set_pos(&_buttons[5], &btn_pos);
 }
 
 static SDL_AppResult _init(GameState *gs)

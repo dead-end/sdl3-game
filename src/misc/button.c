@@ -77,7 +77,7 @@ void btn_setup(Button *btn, const ButtonCtx *btn_ctx, const char *text, const in
  * The function sets the position of a button. This requires to compute the
  * position of the text of the button.
  */
-void btn_pos(Button *btn, const SDL_FPoint *pos)
+void btn_set_pos(Button *btn, const SDL_FPoint *pos)
 {
     btn->rect.x = pos->x;
     btn->rect.y = pos->y;
