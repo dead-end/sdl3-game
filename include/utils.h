@@ -3,6 +3,13 @@
 
 #include <stdint.h>
 
+/**
+ * The state for the game screen
+ */
+
+#define SQRT_D_3 1.7320508075688772935
+#define SQRT_f_3 1.7320508f
+
 //
 // The macros are used to store int values in a void* pointer.
 //

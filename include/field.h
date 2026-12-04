@@ -1,9 +1,7 @@
 #ifndef FIELD_H
 #define FIELD_H
 
-#include <SDL3/SDL.h>
-
-#include "game_state.h"
+#include "game_types.h"
 
 SDL_AppResult field_init(GameState *gs);
 

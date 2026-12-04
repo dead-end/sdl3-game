@@ -1,7 +1,5 @@
-#include <SDL3/SDL.h>
-
-#include "drawable.h"
 #include "field.h"
+#include "game_state.h"
 
 /**
  * The function allocates the fields

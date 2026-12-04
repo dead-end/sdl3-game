@@ -1,6 +1,4 @@
-#include <SDL3/SDL.h>
-
-#include "game_state.h"
+#include "game_types.h"
 
 static const SDL_FPoint _CORNERS[] = {
     {.x = -0.25, .y = -0.5},
