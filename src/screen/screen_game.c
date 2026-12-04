@@ -49,6 +49,8 @@ static SDL_AppResult _init(SDL_Renderer *renderer)
         return result;
     }
 
+    // TODO: rename lowercase
+    // TODO: use pointer
     _state->drawables[0] = Camera_Create();
     _state->drawables[1] = Background_Create();
     _state->drawables[2] = Stars_Create();
@@ -76,14 +78,14 @@ static SDL_AppResult _event(SDL_Event *event)
     case SDL_EVENT_KEY_DOWN:
         switch (event->key.key)
         {
+            // TODO: replace for ipad
         case SDLK_ESCAPE:
             return SDL_APP_SUCCESS;
-            break;
 
+            // TODO: remove
         case SDLK_SPACE:
             sm_change_screen(SCREEN_START);
             return SDL_APP_CONTINUE;
-            break;
         }
         break;
     }
