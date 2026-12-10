@@ -33,7 +33,6 @@ SRC_FILES = src/main.c \
             src/drawable/hexagons.c \
             src/drawable/spaceship.c \
             src/drawable/highlight.c \
-            src/drawable/ui.c \
             src/game/game_state.c \
             src/sprite/sprite.c \
             src/sprite/pose.c \
@@ -44,6 +43,7 @@ SRC_FILES = src/main.c \
             src/turn_phase/tp_planning.c \
             src/turn_phase/tp_moving.c \
             src/turn_phase/tp_shooting.c \
+            src/ui/ui.c \
 
 # ------------------------------------------------------------------------------
 # WebAssembly & SDL3 Linker-Flags
