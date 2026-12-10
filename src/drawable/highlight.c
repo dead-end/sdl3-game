@@ -28,7 +28,7 @@ SDL_AppResult _draw_hexagon(const GameState *gs,
     //
     // 6 corners
     //
-    for (int i = 0; i < 6; i++)
+    for (size_t i = 0; i < 6; i++)
     {
         field_corner(gs, center, i, &vertices[i + 1].position);
         vertices[i + 1].color = color;

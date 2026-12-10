@@ -51,7 +51,7 @@ static SDL_AppResult _fields_render(GameState *gs)
             //
             field_center(gs, &field->hex, &center);
 
-            for (int i = 0; i < 6; i++)
+            for (size_t i = 0; i < 6; i++)
             {
 
                 SDL_Point neighbor;

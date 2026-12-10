@@ -12,7 +12,7 @@ typedef struct
 
 static Star *_stars = NULL;
 
-static int _stars_num;
+static size_t _stars_num;
 
 static SDL_FPoint _camera_last;
 
@@ -70,7 +70,7 @@ static SDL_AppResult _init(GameState *gs)
     //
     // Initialize the stars
     //
-    for (int i = 0; i < _stars_num; i++)
+    for (size_t i = 0; i < _stars_num; i++)
     {
 
         _stars[i].x = SDL_rand(gs->camera.w);
@@ -125,7 +125,7 @@ static SDL_AppResult _update(GameState *gs, double delta_time)
 
     SDL_FPoint new_star_pos;
 
-    for (int i = 0; i < _stars_num; i++)
+    for (size_t i = 0; i < _stars_num; i++)
     {
         new_star_pos.x = _stars[i].x + delta.x * _stars[i].size / (MAX_SIZE + 1.0f) * _stars[i].speed;
         new_star_pos.y = _stars[i].y + delta.y * _stars[i].size / (MAX_SIZE + 1.0f) * _stars[i].speed;
@@ -166,7 +166,7 @@ static SDL_AppResult _render(GameState *gs)
         return SDL_APP_FAILURE;
     }
 
-    for (int i = 0; i < _stars_num; i++)
+    for (size_t i = 0; i < _stars_num; i++)
     {
         if (!SDL_SetRenderDrawColor(gs->renderer, 255, 255, 255, _stars[i].alpha))
         {

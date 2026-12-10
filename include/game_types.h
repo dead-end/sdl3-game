@@ -121,7 +121,7 @@ typedef struct GameState
 
     TurnPhase current_turn_phase;
 
-    int num_starships;
+    size_t num_starships;
     Starship *starships;
 } GameState;
 

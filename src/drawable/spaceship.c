@@ -103,7 +103,7 @@ static SDL_AppResult _update(GameState *gs, double delta_time)
     //
     // The sprite update selects the current part of the texture
     //
-    for (int i = 0; i < gs->num_starships; i++)
+    for (size_t i = 0; i < gs->num_starships; i++)
     {
         sprite_update(&gs->starships[i].sprite, delta_time);
     }
@@ -139,7 +139,7 @@ static SDL_AppResult _render(GameState *gs)
 {
     SDL_AppResult result;
 
-    for (int i = 0; i < gs->num_starships; i++)
+    for (size_t i = 0; i < gs->num_starships; i++)
     {
         result = sprite_render(gs, &gs->starships[i].sprite);
         if (result != SDL_APP_CONTINUE)
