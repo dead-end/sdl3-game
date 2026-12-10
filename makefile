@@ -43,7 +43,8 @@ SRC_FILES = src/main.c \
             src/turn_phase/tp_planning.c \
             src/turn_phase/tp_moving.c \
             src/turn_phase/tp_shooting.c \
-            src/ui/ui.c \
+            src/ui/ui_background.c \
+            src/ui/ui_move.c \
 
 # ------------------------------------------------------------------------------
 # WebAssembly & SDL3 Linker-Flags

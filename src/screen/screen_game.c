@@ -1,6 +1,7 @@
 #include "game_state.h"
 #include "screen_manager.h"
 #include "drawable.h"
+#include "ui.h"
 #include "turn_phase.h"
 #include "field.h"
 
@@ -57,7 +58,7 @@ static SDL_AppResult _init(SDL_Renderer *renderer)
     _state->drawables[3] = Hexagons_Create();
     _state->drawables[4] = Highlight_Create();
     _state->drawables[5] = Spaceship_Create();
-    _state->drawables[6] = Ui_Create();
+    _state->drawables[6] = ui_background_create();
     _state->drawables[7] = turn_phase_create();
 
     return drawable_init(&_state->gs, _state->drawables, NUM_DRAWABLES);

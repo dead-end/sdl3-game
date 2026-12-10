@@ -1,13 +1,38 @@
 #include "game_state.h"
 #include "drawable.h"
+#include "ui.h"
+
+#define NUM_DRAWABLES 1
+
+static Drawable _drawables[NUM_DRAWABLES];
+
+static SDL_AppResult _init(GameState *gs)
+{
+    _drawables[0] = ui_move_create();
+
+    return drawable_init(gs, _drawables, NUM_DRAWABLES);
+}
 
 static SDL_AppResult _event(GameState *gs, SDL_Event *event)
 {
-    (void)gs;
-    (void)event;
+    return drawable_event(gs, _drawables, NUM_DRAWABLES, event);
+}
 
-    SDL_Log("planning");
-    return SDL_APP_CONTINUE;
+static SDL_AppResult _update(GameState *gs, double delta_time)
+{
+    return drawable_update(gs, _drawables, NUM_DRAWABLES, delta_time);
+}
+
+static SDL_AppResult _render(GameState *gs)
+{
+    return drawable_render(gs, _drawables, NUM_DRAWABLES);
+}
+
+static void _cleanup(GameState *gs)
+{
+    drawable_cleanup(gs, _drawables, NUM_DRAWABLES);
+
+    _drawables[0] = (Drawable){0};
 }
 
 /**
@@ -18,10 +43,10 @@ Drawable tp_planning_create()
     SDL_Log("Planning: create");
 
     Drawable d = {0};
-    d.init = NULL;
+    d.init = _init;
     d.event = _event;
-    d.update = NULL;
-    d.render = NULL;
-    d.cleanup = NULL;
+    d.update = _update;
+    d.render = _render;
+    d.cleanup = _cleanup;
     return d;
 }
