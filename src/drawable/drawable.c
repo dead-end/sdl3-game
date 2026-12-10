@@ -3,11 +3,11 @@
 /**
  * Delegate the init call
  */
-SDL_AppResult drawable_init(GameState *gs, const Drawable drawables[], const int num)
+SDL_AppResult drawable_init(GameState *gs, const Drawable drawables[], const size_t num)
 {
     SDL_AppResult result;
 
-    for (int i = 0; i < num; i++)
+    for (size_t i = 0; i < num; i++)
     {
         if (drawables[i].init)
         {
@@ -24,11 +24,11 @@ SDL_AppResult drawable_init(GameState *gs, const Drawable drawables[], const int
 /**
  * Delegate the event call
  */
-SDL_AppResult drawable_event(GameState *gs, const Drawable drawables[], const int num, SDL_Event *event)
+SDL_AppResult drawable_event(GameState *gs, const Drawable drawables[], const size_t num, SDL_Event *event)
 {
     SDL_AppResult result;
 
-    for (int i = 0; i < num; i++)
+    for (size_t i = 0; i < num; i++)
     {
         if (drawables[i].event)
         {
@@ -45,11 +45,11 @@ SDL_AppResult drawable_event(GameState *gs, const Drawable drawables[], const in
 /**
  * Delegate the update call
  */
-SDL_AppResult drawable_update(GameState *gs, const Drawable drawables[], const int num, double delta_time)
+SDL_AppResult drawable_update(GameState *gs, const Drawable drawables[], const size_t num, double delta_time)
 {
     SDL_AppResult result;
 
-    for (int i = 0; i < num; i++)
+    for (size_t i = 0; i < num; i++)
     {
         if (drawables[i].update)
         {
@@ -66,11 +66,11 @@ SDL_AppResult drawable_update(GameState *gs, const Drawable drawables[], const i
 /**
  * Delegate the render call
  */
-SDL_AppResult drawable_render(GameState *gs, const Drawable drawables[], const int num)
+SDL_AppResult drawable_render(GameState *gs, const Drawable drawables[], const size_t num)
 {
     SDL_AppResult result;
 
-    for (int i = 0; i < num; i++)
+    for (size_t i = 0; i < num; i++)
     {
         if (drawables[i].render)
         {
@@ -87,9 +87,9 @@ SDL_AppResult drawable_render(GameState *gs, const Drawable drawables[], const i
 /**
  * Delegate the cleanup call
  */
-void drawable_cleanup(GameState *gs, const Drawable drawables[], const int num)
+void drawable_cleanup(GameState *gs, const Drawable drawables[], const size_t num)
 {
-    for (int i = 0; i < num; i++)
+    for (size_t i = 0; i < num; i++)
     {
         if (drawables[i].cleanup)
         {
