@@ -125,6 +125,25 @@ SDL_AppResult btn_event(SDL_Event *event, Button *btn)
 }
 
 /**
+ * The function is called with an array of buttons and delegate the event to each button.
+ */
+SDL_AppResult btn_events(SDL_Event *event, Button *btns, const size_t num_btn)
+{
+    SDL_AppResult result;
+
+    for (size_t i = 0; i < num_btn; i++)
+    {
+        result = btn_event(event, &btns[i]);
+        if (result != SDL_APP_CONTINUE)
+        {
+            return result;
+        }
+    }
+
+    return SDL_APP_CONTINUE;
+}
+
+/**
  * The function renders a button.
  */
 SDL_AppResult btn_render(SDL_Renderer *renderer, const Button *btn)
