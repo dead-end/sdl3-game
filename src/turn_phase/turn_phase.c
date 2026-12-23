@@ -13,6 +13,7 @@ static Drawable *_turn_phases;
 void tp_advance(GameState *gs)
 {
     gs->current_turn_phase = (gs->current_turn_phase + 1) % TURN_PHASE_COUNT;
+    SDL_Log("advance!");
 }
 
 /**
@@ -69,7 +70,12 @@ static void _cleanup(GameState *gs)
  */
 static SDL_AppResult _event(GameState *gs, SDL_Event *event)
 {
-    return drawable_event(gs, _turn_phases, TURN_PHASE_COUNT, event);
+    const Drawable phase = _turn_phases[gs->current_turn_phase];
+    if (phase.event)
+    {
+        return phase.event(gs, event);
+    }
+    return SDL_APP_CONTINUE;
 }
 
 /**
@@ -77,7 +83,12 @@ static SDL_AppResult _event(GameState *gs, SDL_Event *event)
  */
 static SDL_AppResult _update(GameState *gs, const double delta_time)
 {
-    return drawable_update(gs, _turn_phases, TURN_PHASE_COUNT, delta_time);
+    const Drawable phase = _turn_phases[gs->current_turn_phase];
+    if (phase.update)
+    {
+        return phase.update(gs, delta_time);
+    }
+    return SDL_APP_CONTINUE;
 }
 
 /**
@@ -85,7 +96,12 @@ static SDL_AppResult _update(GameState *gs, const double delta_time)
  */
 static SDL_AppResult _render(GameState *gs)
 {
-    return drawable_render(gs, _turn_phases, TURN_PHASE_COUNT);
+    const Drawable phase = _turn_phases[gs->current_turn_phase];
+    if (phase.render)
+    {
+        return phase.render(gs);
+    }
+    return SDL_APP_CONTINUE;
 }
 
 /**
