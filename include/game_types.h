@@ -133,6 +133,7 @@ typedef struct GameState
 
     size_t num_starships;
     Starship *starships;
+    size_t current_starship;
 } GameState;
 
 /**
