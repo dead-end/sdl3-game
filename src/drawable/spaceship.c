@@ -5,21 +5,25 @@
 #include "field.h"
 #include "sprite.h"
 #include "move_seq.h"
-
-static MoveSeq _move_seq = {0};
+#include "turn_phase.h"
 
 static Sprite _sprite;
 
-static int _current = 0;
+static size_t _current = 0;
 
 /**
  * The callback function for the movement ui for the current spaceship.
  */
 void spaceship_move(GameState *gs, const EMoveType *move)
 {
-    if (!_move_seq.is_moving)
+    SDL_Log("current %zu move: %d %d", _current, *move, *(move + 1));
+
+    gs->starships[_current].sequence = move;
+    _current++;
+    if (_current == gs->num_starships)
     {
-        move_seq_setup(gs, move, &gs->starships[_current].pose, &gs->starships[_current].sprite, &_move_seq);
+        _current = 0;
+        tp_advance(gs);
     }
 }
 
@@ -106,27 +110,6 @@ static SDL_AppResult _update(GameState *gs, double delta_time)
     for (size_t i = 0; i < gs->num_starships; i++)
     {
         sprite_update(&gs->starships[i].sprite, delta_time);
-    }
-
-    //
-    // If a spaceship is moving, we need the new position
-    //
-    SDL_AppResult result;
-    if (_move_seq.is_moving)
-    {
-        result = move_seq_update(gs, delta_time, &_move_seq);
-        if (result != SDL_APP_CONTINUE)
-        {
-            return result;
-        }
-
-        //
-        // If we finished moving we go to the next spaceship
-        //
-        if (!_move_seq.is_moving)
-        {
-            _current = (_current + 1) % gs->num_starships;
-        }
     }
 
     return SDL_APP_CONTINUE;
