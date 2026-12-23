@@ -4,24 +4,14 @@
 #include "turn_phase.h"
 
 static MoveSeq _move_seq = {0};
-static size_t _current;
 
 static SDL_AppResult _update(GameState *gs, double delta_time)
 {
     if (!_move_seq.is_moving)
     {
-        SDL_Log("not moving: %zu", _current);
-        if (_current == gs->num_starships)
-        {
-            _current = 0;
-            _move_seq = (MoveSeq){0};
-            tp_advance(gs);
-            return SDL_APP_CONTINUE;
-        }
-
-        Starship *starship = &gs->starships[_current];
+        Starship *starship = &gs->starships[gs->current_starship];
         move_seq_setup(gs, starship->sequence, &starship->pose, &starship->sprite, &_move_seq);
-        SDL_Log("tp current: %zu move: %d %d", _current, *starship->sequence, *(starship->sequence + 1));
+        SDL_Log("tp current: %zu move: %d %d", gs->current_starship, *starship->sequence, *(starship->sequence + 1));
     }
 
     SDL_AppResult result;
@@ -38,7 +28,7 @@ static SDL_AppResult _update(GameState *gs, double delta_time)
         //
         if (!_move_seq.is_moving)
         {
-            _current++;
+            tp_advance(gs);
         }
     }
     return SDL_APP_CONTINUE;
