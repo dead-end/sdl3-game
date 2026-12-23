@@ -2,37 +2,56 @@
 #include "drawable.h"
 #include "ui.h"
 
-#define NUM_DRAWABLES 1
-
-static Drawable _drawables[NUM_DRAWABLES];
+static Drawable _ui_move;
 
 static SDL_AppResult _init(GameState *gs)
 {
-    _drawables[0] = ui_move_create();
+    _ui_move = ui_move_create();
 
-    return drawable_init(gs, _drawables, NUM_DRAWABLES);
+    if (_ui_move.init)
+    {
+        return _ui_move.init(gs);
+    }
+
+    return SDL_APP_CONTINUE;
 }
 
 static SDL_AppResult _event(GameState *gs, SDL_Event *event)
 {
-    return drawable_event(gs, _drawables, NUM_DRAWABLES, event);
+    if (_ui_move.event)
+    {
+        return _ui_move.event(gs, event);
+    }
+
+    return SDL_APP_CONTINUE;
 }
 
 static SDL_AppResult _update(GameState *gs, double delta_time)
 {
-    return drawable_update(gs, _drawables, NUM_DRAWABLES, delta_time);
+    if (_ui_move.update)
+    {
+        return _ui_move.update(gs, delta_time);
+    }
+
+    return SDL_APP_CONTINUE;
 }
 
 static SDL_AppResult _render(GameState *gs)
 {
-    return drawable_render(gs, _drawables, NUM_DRAWABLES);
+    if (_ui_move.render)
+    {
+        return _ui_move.render(gs);
+    }
+    return SDL_APP_CONTINUE;
 }
 
 static void _cleanup(GameState *gs)
 {
-    drawable_cleanup(gs, _drawables, NUM_DRAWABLES);
-
-    _drawables[0] = (Drawable){0};
+    if (_ui_move.cleanup)
+    {
+        _ui_move.cleanup(gs);
+    }
+    _ui_move = (Drawable){0};
 }
 
 /**
