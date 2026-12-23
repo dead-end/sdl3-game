@@ -45,6 +45,14 @@ typedef struct Sprite
     double angle;
 } Sprite;
 
+typedef enum EMoveType
+{
+    E_MOVE_STOP = 0,
+    E_MOVE_RIGHT,
+    E_MOVE_LEFT,
+    E_MOVE_FORWARD
+} EMoveType;
+
 /**
  * The definition of a starship.
  */
@@ -52,6 +60,8 @@ typedef struct Starship
 {
     Pose pose;
     Sprite sprite;
+
+    const EMoveType *sequence;
 } Starship;
 
 /**

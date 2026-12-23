@@ -4,14 +4,6 @@
 #include "game_types.h"
 #include "move.h"
 
-typedef enum EMoveType
-{
-    E_MOVE_STOP = 0,
-    E_MOVE_RIGHT,
-    E_MOVE_LEFT,
-    E_MOVE_FORWARD
-} EMoveType;
-
 typedef struct MoveSeq
 {
     const EMoveType *sequence;
