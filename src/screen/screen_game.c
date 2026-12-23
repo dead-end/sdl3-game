@@ -69,8 +69,6 @@ static SDL_AppResult _init(SDL_Renderer *renderer)
  */
 static SDL_AppResult _event(SDL_Event *event)
 {
-    SDL_Log("GameScreen: event");
-
     //
     // Check for quit or screen change
     //
