@@ -2,7 +2,7 @@
 #include "button.h"
 #include "layout.h"
 #include "move_seq.h"
-#include "spaceship.h"
+#include "turn_phase.h"
 
 #define NUM_BTN 6
 static Button _buttons[NUM_BTN];
@@ -20,7 +20,10 @@ static SDL_AppResult _callback(void *data1, void *data2)
     GameState *gs = (GameState *)data1;
     const EMoveType *move = (const EMoveType *)data2;
 
-    spaceship_move(gs, move);
+    gs->starships[gs->current_starship].sequence = move;
+
+    tp_advance(gs);
+
     return SDL_APP_CONTINUE;
 }
 

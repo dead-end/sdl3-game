@@ -9,24 +9,6 @@
 
 static Sprite _sprite;
 
-static size_t _current = 0;
-
-/**
- * The callback function for the movement ui for the current spaceship.
- */
-void spaceship_move(GameState *gs, const EMoveType *move)
-{
-    SDL_Log("current %zu move: %d %d", _current, *move, *(move + 1));
-
-    gs->starships[_current].sequence = move;
-    _current++;
-    if (_current == gs->num_starships)
-    {
-        _current = 0;
-        tp_advance(gs);
-    }
-}
-
 /**
  * The function initializes the drawable.
  */
@@ -55,6 +37,8 @@ static SDL_AppResult _init(GameState *gs)
     gs->starships[1].sprite = _sprite;
     pose_setup(&gs->starships[1].pose, 6, 6, 1);
     sprite_on_field(gs, &gs->starships[1].pose, &gs->starships[1].sprite);
+
+    gs->current_starship = 0;
 
     return SDL_APP_CONTINUE;
 }
