@@ -123,6 +123,7 @@ static void _cleanup(GameState *gs)
     if (_texture != NULL)
     {
         SDL_DestroyTexture(_texture);
+        _texture = NULL;
     }
 }
 
