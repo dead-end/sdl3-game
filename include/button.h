@@ -7,6 +7,7 @@ typedef struct ButtonCtx
 {
     SDL_Texture *texture_nl;
     SDL_Texture *texture_hl;
+    SDL_Texture *texture_ia;
 } ButtonCtx;
 
 typedef SDL_AppResult BtnCallback(void *data1, void *data2);
@@ -20,6 +21,8 @@ typedef struct Button
 
     bool mouse;
 
+    bool active;
+
     const ButtonCtx *ctx;
 
     BtnCallback *callback;
@@ -28,10 +31,6 @@ typedef struct Button
 
     void *data2;
 } Button;
-
-extern const SDL_Color BTN_COLOR_FG;
-
-extern const SDL_Color BTN_COLOR_BG;
 
 void btn_setup(Button *btn, const ButtonCtx *btn_ctx, const char *text, const int w, const int h,
                BtnCallback *callback, void *data1, void *data2);

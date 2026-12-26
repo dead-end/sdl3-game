@@ -11,17 +11,38 @@
 #define CHAR_W 8
 #define CHAR_H 8
 
-const SDL_Color BTN_COLOR_FG = {
-    .a = 50,
-    .b = 50,
-    .g = 50,
+const SDL_Color COL_BG_NORMAL = {
+    .a = 40,
+    .b = 40,
+    .g = 40,
     .r = 255,
 };
 
-const SDL_Color BTN_COLOR_BG = {
+const SDL_Color COL_BG_HIGHLIGHT = {
     .a = 60,
     .b = 60,
     .g = 60,
+    .r = 255,
+};
+
+const SDL_Color COL_BG_INACTIVE = {
+    .a = 80,
+    .b = 80,
+    .g = 80,
+    .r = 255,
+};
+
+const SDL_Color COL_TXT_NORMAL = {
+    .a = 200,
+    .b = 200,
+    .g = 200,
+    .r = 255,
+};
+
+const SDL_Color COL_TXT_INACTIVE = {
+    .a = 150,
+    .b = 150,
+    .g = 150,
     .r = 255,
 };
 
@@ -36,7 +57,7 @@ SDL_AppResult btn_init_ctx(SDL_Renderer *renderer, const int w, const int h, But
     //
     // Create the foreground texture
     //
-    result = texture_create_fill(renderer, &btn_ctx->texture_nl, w, h, &BTN_COLOR_FG);
+    result = texture_create_fill(renderer, &btn_ctx->texture_nl, w, h, &COL_BG_NORMAL);
     if (result != SDL_APP_CONTINUE)
     {
         return result;
@@ -45,7 +66,16 @@ SDL_AppResult btn_init_ctx(SDL_Renderer *renderer, const int w, const int h, But
     //
     // Create the background texture
     //
-    result = texture_create_fill(renderer, &btn_ctx->texture_hl, w, h, &BTN_COLOR_BG);
+    result = texture_create_fill(renderer, &btn_ctx->texture_hl, w, h, &COL_BG_HIGHLIGHT);
+    if (result != SDL_APP_CONTINUE)
+    {
+        return result;
+    }
+
+    //
+    // Create the inactive texture
+    //
+    result = texture_create_fill(renderer, &btn_ctx->texture_ia, w, h, &COL_BG_INACTIVE);
     if (result != SDL_APP_CONTINUE)
     {
         return result;
@@ -66,6 +96,7 @@ void btn_setup(Button *btn, const ButtonCtx *btn_ctx, const char *text, const in
     btn->text = text;
     btn->callback = callback;
     btn->mouse = false;
+    btn->active = true;
 
     SDL_assert(w <= btn->ctx->texture_nl->w && h <= btn->ctx->texture_nl->h);
 
@@ -92,6 +123,14 @@ void btn_set_pos(Button *btn, const SDL_FPoint *pos)
 SDL_AppResult btn_event(SDL_Event *event, Button *btn)
 {
     SDL_FPoint mouse;
+
+    //
+    // inactive buttons have no events
+    //
+    if (!btn->active)
+    {
+        return SDL_APP_CONTINUE;
+    }
 
     switch (event->type)
     {
@@ -148,7 +187,22 @@ SDL_AppResult btn_events(SDL_Event *event, Button *btns, const size_t num)
  */
 SDL_AppResult btn_render(SDL_Renderer *renderer, const Button *btn)
 {
-    SDL_Texture *texture = btn->mouse ? btn->ctx->texture_hl : btn->ctx->texture_nl;
+    SDL_Texture *texture;
+    const SDL_Color *col_txt;
+
+    //
+    // Select the texture and the text color depending on the button status.
+    //
+    if (!btn->active)
+    {
+        texture = btn->ctx->texture_ia;
+        col_txt = &COL_TXT_INACTIVE;
+    }
+    else
+    {
+        texture = btn->mouse ? btn->ctx->texture_hl : btn->ctx->texture_nl;
+        col_txt = &COL_TXT_NORMAL;
+    }
 
     const SDL_FRect src = {
         .x = 0,
@@ -169,7 +223,7 @@ SDL_AppResult btn_render(SDL_Renderer *renderer, const Button *btn)
     //
     // Write the label
     //
-    if (!SDL_SetRenderDrawColor(renderer, 200, 200, 200, 255))
+    if (!SDL_SetRenderDrawColor(renderer, col_txt->a, col_txt->b, col_txt->g, col_txt->r))
     {
         SDL_Log("SDL_SetRenderDrawColor: %s", SDL_GetError());
         return SDL_APP_FAILURE;
@@ -213,4 +267,13 @@ void btn_cleanup_ctx(ButtonCtx *btn_ctx)
         SDL_DestroyTexture(btn_ctx->texture_hl);
     }
     btn_ctx->texture_hl = NULL;
+
+    //
+    // texture inactive
+    //
+    if (btn_ctx->texture_ia)
+    {
+        SDL_DestroyTexture(btn_ctx->texture_ia);
+    }
+    btn_ctx->texture_ia = NULL;
 }
