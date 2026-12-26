@@ -28,7 +28,7 @@ static SDL_AppResult _update(GameState *gs, double delta_time)
         //
         if (!_move_seq.is_moving)
         {
-            tp_advance(gs);
+            return tp_advance(gs);
         }
     }
     return SDL_APP_CONTINUE;

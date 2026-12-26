@@ -8,9 +8,9 @@
 static Drawable *_turn_phases;
 
 /**
- * TODO: not used, maybe not the correct place.
+ * The function advances to the next phase.
  */
-void tp_advance(GameState *gs)
+SDL_AppResult tp_advance(GameState *gs)
 {
     gs->current_turn_phase = (gs->current_turn_phase + 1) % TURN_PHASE_COUNT;
     if (gs->current_turn_phase == 0)
@@ -18,6 +18,8 @@ void tp_advance(GameState *gs)
         gs->current_starship = (gs->current_starship + 1) % gs->num_starships;
     }
     SDL_Log("advance - current: %zu phase: %d", gs->current_starship, gs->current_turn_phase);
+
+    return SDL_APP_CONTINUE;
 }
 
 /**
