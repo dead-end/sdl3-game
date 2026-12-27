@@ -12,6 +12,11 @@ static SDL_AppResult _update(GameState *gs, double delta_time)
         Starship *starship = &gs->starships[gs->current_starship];
         move_seq_setup(gs, starship->sequence, &starship->pose, &starship->sprite, &_move_seq);
         SDL_Log("tp current: %zu move: %d %d", gs->current_starship, *starship->sequence, *(starship->sequence + 1));
+
+        //
+        // Set the sequence to NULL ot prevent highlight fields during movement.
+        //
+        starship->sequence = NULL;
     }
 
     SDL_AppResult result;
