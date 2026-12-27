@@ -25,4 +25,6 @@ void field_rect_corner(const GameState *gs, const SDL_Point *field, const int w,
 
 SDL_AppResult field_render_texture(const GameState *gs, const SDL_Point *field, SDL_Texture *texture);
 
+SDL_AppResult field_add_texture(const GameState *gs, const SDL_Point *field, SDL_Texture *texture, const SDL_FRect *src, const double angle, const SDL_FlipMode flip);
+
 #endif

@@ -185,3 +185,40 @@ SDL_AppResult field_render_texture(const GameState *gs, const SDL_Point *field, 
 
     return SDL_APP_CONTINUE;
 }
+
+/**
+ * The function renders a texture on a field, if it is visible. It can be rotated and / or flipped.
+ */
+SDL_AppResult field_add_texture(const GameState *gs, const SDL_Point *field, SDL_Texture *texture, const SDL_FRect *src, const double angle, const SDL_FlipMode flip)
+{
+    SDL_FRect dst;
+
+    //
+    // Place the texture on the field, which gives the absolute position.
+    //
+    _field_place_frect(gs, field, src->w, src->h, &dst);
+
+    //
+    // Ensure that the texture is visible
+    //
+    if (!SDL_HasRectIntersectionFloat(&dst, &gs->camera))
+    {
+        return SDL_APP_CONTINUE;
+    }
+
+    //
+    // Get the postion relative to the camera.
+    //
+    gs_frect_to_camera(gs, &dst);
+
+    //
+    // Render the texture at the computed position.
+    //
+    if (!SDL_RenderTextureRotated(gs->renderer, texture, src, &dst, angle, NULL, flip))
+    {
+        SDL_Log("SDL_RenderTextureRotated: %s", SDL_GetError());
+        return SDL_APP_FAILURE;
+    }
+
+    return SDL_APP_CONTINUE;
+}
