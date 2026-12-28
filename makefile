@@ -33,6 +33,7 @@ SRC_FILES = src/main.c \
             src/drawable/hexagons.c \
             src/drawable/spaceship.c \
             src/drawable/highlight.c \
+            src/drawable/mv_arrow.c \
             src/game/game_state.c \
             src/sprite/sprite.c \
             src/sprite/pose.c \

@@ -11,6 +11,8 @@ Drawable tp_moving_create();
 
 Drawable tp_shooting_create();
 
+Drawable mv_arrow_create();
+
 SDL_AppResult tp_advance(GameState *gs);
 
 #endif
