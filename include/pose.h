@@ -11,4 +11,9 @@ typedef struct Pose
 
 void pose_setup(Pose *pose, const int x, const int y, const int direction);
 
+//
+// The macro is called with the pose value not with the pointer.
+//
+#define pose_neighbor(gs, p) field_neighbor((gs), &(p).field, (p).direction, &(p).field)
+
 #endif
