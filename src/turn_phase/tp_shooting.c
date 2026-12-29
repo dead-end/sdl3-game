@@ -4,9 +4,10 @@
 
 static SDL_AppResult _update(GameState *gs, double delta_time)
 {
+    (void)gs;
     (void)delta_time;
 
-    return tp_request_advance(gs);
+    return tp_request_advance();
 }
 
 /**
