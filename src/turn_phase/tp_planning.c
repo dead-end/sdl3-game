@@ -14,6 +14,11 @@ static SDL_AppResult _init(GameState *gs)
     return drawable_init(gs, _drawables, NUM_DRAWABLES);
 }
 
+static SDL_AppResult _enter(GameState *gs)
+{
+    return drawable_enter(gs, _drawables, NUM_DRAWABLES);
+}
+
 static SDL_AppResult _event(GameState *gs, SDL_Event *event)
 {
     return drawable_event(gs, _drawables, NUM_DRAWABLES, event);
@@ -43,6 +48,7 @@ Drawable tp_planning_create()
 
     Drawable d = {0};
     d.init = _init;
+    d.enter = _enter;
     d.event = _event;
     d.update = _update;
     d.render = _render;

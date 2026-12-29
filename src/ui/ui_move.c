@@ -22,11 +22,13 @@ static SDL_AppResult _callback(void *data1, void *data2)
 {
     GameState *gs = (GameState *)data1;
     const EMoveType *move = (const EMoveType *)data2;
+
     Starship *starship = &gs->starships[gs->current_starship];
 
     //
-    // If we click a second time on a button, we deselect the direction. We
-    // check the address to check if the same button is clicked.
+    // If we click a second time on a button, we deselect the direction.
+    //
+    // We check the address to check if the same button is clicked.
     //
     if (starship->sequence == move)
     {
@@ -47,12 +49,10 @@ static SDL_AppResult _callback(void *data1, void *data2)
  */
 static SDL_AppResult _callback_ok(void *data1, void *data2)
 {
+    (void)data1;
     (void)data2;
-    GameState *gs = (GameState *)data1;
 
-    _buttons[BTN_OK].active = false;
-
-    return tp_advance(gs);
+    return tp_request_advance();
 }
 
 /**
@@ -109,8 +109,6 @@ static void _setup_move_btns(GameState *gs, const SDL_FRect *container, ButtonCt
     btn_setup(&_buttons[6], btn_ctx, "OK", BTN_W, BTN_H, _callback_ok, gs, (void *)NULL);
     layout_grid_item(&grid, &grid_pos, 1, 2, &btn_pos);
     btn_set_pos(&_buttons[6], &btn_pos);
-
-    _buttons[6].active = false;
 }
 
 /**
@@ -130,22 +128,29 @@ static SDL_AppResult _init(GameState *gs)
 }
 
 /**
+ * When we enter the phase, we check if the buttons are active, depending on
+ * the new position of the starship.
+ */
+static SDL_AppResult _enter(GameState *gs)
+{
+    _buttons[0].active = move_seq_valid(gs, MOVE_SEQ_LEFT);
+    _buttons[1].active = move_seq_valid(gs, MOVE_SEQ_FORWARD);
+    _buttons[2].active = move_seq_valid(gs, MOVE_SEQ_RIGHT);
+    _buttons[3].active = move_seq_valid(gs, MOVE_SEQ_HARD_LEFT);
+    _buttons[4].active = move_seq_valid(gs, MOVE_SEQ_TURN);
+    _buttons[5].active = move_seq_valid(gs, MOVE_SEQ_HARD_RIGHT);
+
+    _buttons[6].active = false;
+
+    return SDL_APP_CONTINUE;
+}
+
+/**
  * Render the buttons.
  */
 static SDL_AppResult _render(GameState *gs)
 {
-    SDL_AppResult result;
-
-    for (size_t i = 0; i < NUM_BTN; i++)
-    {
-        result = btn_render(gs->renderer, &_buttons[i]);
-        if (result != SDL_APP_CONTINUE)
-        {
-            return result;
-        }
-    }
-
-    return SDL_APP_CONTINUE;
+    return btn_renders(gs->renderer, _buttons, NUM_BTN);
 }
 
 /**
@@ -175,6 +180,7 @@ Drawable ui_move_create()
 
     Drawable d = {0};
     d.init = _init;
+    d.enter = _enter;
     d.event = _event;
     d.update = NULL;
     d.render = _render;
