@@ -7,17 +7,41 @@
 //
 static Drawable *_turn_phases;
 
+bool _advance = false;
+
+/**
+ * The function registers a request for an advance.
+ */
+SDL_AppResult tp_request_advance()
+{
+    _advance = true;
+
+    return SDL_APP_CONTINUE;
+}
+
 /**
  * The function advances to the next phase.
  */
-SDL_AppResult tp_advance(GameState *gs)
+SDL_AppResult _do_advance(GameState *gs)
 {
+    //
+    // Change the phase and if necessary the starship.
+    //
     gs->current_turn_phase = (gs->current_turn_phase + 1) % TURN_PHASE_COUNT;
     if (gs->current_turn_phase == 0)
     {
         gs->current_starship = (gs->current_starship + 1) % gs->num_starships;
     }
     SDL_Log("advance - current: %zu phase: %d", gs->current_starship, gs->current_turn_phase);
+
+    //
+    // Call the enter function for the next phase.
+    //
+    const Drawable phase = _turn_phases[gs->current_turn_phase];
+    if (phase.enter)
+    {
+        return phase.enter(gs);
+    }
 
     return SDL_APP_CONTINUE;
 }
@@ -89,6 +113,20 @@ static SDL_AppResult _event(GameState *gs, SDL_Event *event)
  */
 static SDL_AppResult _update(GameState *gs, const double delta_time)
 {
+    //
+    // Before we start with the update, we check if we have a request for an
+    // advance.
+    //
+    if (_advance)
+    {
+        SDL_AppResult result = _do_advance(gs);
+        if (result != SDL_APP_CONTINUE)
+        {
+            return result;
+        }
+        _advance = false;
+    }
+
     const Drawable phase = _turn_phases[gs->current_turn_phase];
     if (phase.update)
     {
