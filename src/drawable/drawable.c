@@ -22,6 +22,27 @@ SDL_AppResult drawable_init(GameState *gs, const Drawable drawables[], const siz
 }
 
 /**
+ * Delegate the enter call
+ */
+SDL_AppResult drawable_enter(GameState *gs, const Drawable drawables[], const size_t num)
+{
+    SDL_AppResult result;
+
+    for (size_t i = 0; i < num; i++)
+    {
+        if (drawables[i].enter)
+        {
+            result = drawables[i].enter(gs);
+            if (result != SDL_APP_CONTINUE)
+            {
+                return result;
+            }
+        }
+    }
+    return SDL_APP_CONTINUE;
+}
+
+/**
  * Delegate the event call
  */
 SDL_AppResult drawable_event(GameState *gs, const Drawable drawables[], const size_t num, SDL_Event *event)

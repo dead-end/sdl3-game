@@ -143,6 +143,8 @@ typedef struct Drawable
 {
     SDL_AppResult (*init)(GameState *gs);
 
+    SDL_AppResult (*enter)(GameState *gs);
+
     SDL_AppResult (*event)(GameState *gs, SDL_Event *event);
 
     SDL_AppResult (*update)(GameState *gs, double delta_time);
