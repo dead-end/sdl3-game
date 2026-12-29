@@ -33,4 +33,6 @@ void move_seq_setup(const GameState *gs, const EMoveType *sequence, Pose *pose, 
 
 SDL_AppResult move_seq_update(const GameState *gs, const double delta_time, MoveSeq *move_seq);
 
+bool move_seq_valid(const GameState *gs, const EMoveType *sequence);
+
 #endif

@@ -144,3 +144,44 @@ void move_seq_setup(const GameState *gs, const EMoveType *sequence, Pose *pose, 
 
     _move_seq_next(gs, move_seq);
 }
+
+// TODO: not used
+/**
+ * The method checks if the move sequence is valid.
+ */
+bool move_seq_valid(const GameState *gs, const EMoveType *sequence)
+{
+    Starship *starship = gs_current_starship(gs);
+    Pose pose = starship->pose;
+
+    for (int i = 0; i < MOVE_SEQ_MAX; i++)
+    {
+        switch (sequence[i])
+        {
+        case E_MOVE_STOP:
+            SDL_Log("pose: %d, %d", pose.field.x, pose.field.y);
+            return true;
+
+        case E_MOVE_LEFT:
+            pose.direction--;
+            break;
+
+        case E_MOVE_RIGHT:
+            pose.direction++;
+            break;
+
+        case E_MOVE_FORWARD:
+            if (!pose_neighbor(gs, pose))
+            {
+                SDL_Log("FALSE");
+                return false;
+            }
+            break;
+
+        default:
+            SDL_Log("Unknown move type: %d", sequence[i]);
+            SDL_Quit();
+        }
+    }
+    return false;
+}
