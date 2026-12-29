@@ -18,6 +18,23 @@ typedef struct State
 static State *_state = NULL;
 
 /**
+ * The function ensures that all Drawables have not a enter function. Currently
+ * they are only supported for turn phases.
+ */
+static SDL_AppResult _ensure_no_enter(const Drawable drawables[], const size_t num)
+{
+    for (size_t i = 0; i < num; i++)
+    {
+        if (drawables[i].enter)
+        {
+            SDL_Log("Drawable with enter function: %zu", i);
+            return SDL_APP_FAILURE;
+        }
+    }
+    return SDL_APP_CONTINUE;
+}
+
+/**
  * The init function for the screen.
  */
 static SDL_AppResult _init(SDL_Renderer *renderer)
@@ -60,6 +77,15 @@ static SDL_AppResult _init(SDL_Renderer *renderer)
     _state->drawables[5] = Spaceship_Create();
     _state->drawables[6] = ui_background_create();
     _state->drawables[7] = turn_phase_create();
+
+    //
+    // TODO: Maybe support enter for screens.
+    //
+    result = _ensure_no_enter(_state->drawables, NUM_DRAWABLES);
+    if (result != SDL_APP_CONTINUE)
+    {
+        return result;
+    }
 
     return drawable_init(&_state->gs, _state->drawables, NUM_DRAWABLES);
 }
