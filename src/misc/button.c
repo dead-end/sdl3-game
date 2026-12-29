@@ -239,6 +239,25 @@ SDL_AppResult btn_render(SDL_Renderer *renderer, const Button *btn)
 }
 
 /**
+ * The function is called with an array of buttons and delegate the event to each button.
+ */
+SDL_AppResult btn_renders(SDL_Renderer *renderer, Button *btns, const size_t num)
+{
+    SDL_AppResult result;
+
+    for (size_t i = 0; i < num; i++)
+    {
+        result = btn_render(renderer, &btns[i]);
+        if (result != SDL_APP_CONTINUE)
+        {
+            return result;
+        }
+    }
+
+    return SDL_APP_CONTINUE;
+}
+
+/**
  * The function frees the textures.
  */
 void btn_cleanup_ctx(ButtonCtx *btn_ctx)

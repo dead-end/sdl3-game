@@ -43,6 +43,8 @@ void btn_cleanup_ctx(ButtonCtx *btn_ctx);
 
 SDL_AppResult btn_render(SDL_Renderer *renderer, const Button *btn);
 
+SDL_AppResult btn_renders(SDL_Renderer *renderer, Button *btns, const size_t num);
+
 SDL_AppResult btn_event(SDL_Event *event, Button *btn);
 
 SDL_AppResult btn_events(SDL_Event *event, Button *btns, const size_t num);
