@@ -145,7 +145,6 @@ void move_seq_setup(const GameState *gs, const EMoveType *sequence, Pose *pose, 
     _move_seq_next(gs, move_seq);
 }
 
-// TODO: not used
 /**
  * The method checks if the move sequence is valid.
  */
