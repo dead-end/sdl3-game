@@ -1,4 +1,5 @@
 #include "drawable.h"
+#include "blend_mode.h"
 
 #define MAX_SIZE 2
 
@@ -160,24 +161,14 @@ static SDL_AppResult _update(GameState *gs, double delta_time)
 static SDL_AppResult _render(GameState *gs)
 {
     //
-    // Save the old blend mode, before we set the new one.
-    //
-    SDL_BlendMode old_blend_mode;
-    if (!SDL_GetRenderDrawBlendMode(gs->renderer, &old_blend_mode))
-    {
-        SDL_Log("SDL_GetRenderDrawBlendMode: %s", SDL_GetError());
-        return SDL_APP_FAILURE;
-    }
-    SDL_assert(old_blend_mode != SDL_BLENDMODE_BLEND);
-
-    //
     // Without the blend mode all stars have the same alpha value, which means
     // that they have the same brightness.
     //
-    if (!SDL_SetRenderDrawBlendMode(gs->renderer, SDL_BLENDMODE_BLEND))
+    BlendModes modes = {.new = SDL_BLENDMODE_BLEND};
+    SDL_AppResult result = blend_mode_set(gs, &modes);
+    if (result != SDL_APP_CONTINUE)
     {
-        SDL_Log("SDL_SetRenderDrawBlendMode: %s", SDL_GetError());
-        return SDL_APP_FAILURE;
+        return result;
     }
 
     for (size_t i = 0; i < _stars_num; i++)
@@ -197,16 +188,7 @@ static SDL_AppResult _render(GameState *gs)
         }
     }
 
-    //
-    // Reset the old blend mode
-    //
-    if (!SDL_SetRenderDrawBlendMode(gs->renderer, old_blend_mode))
-    {
-        SDL_Log("SDL_SetRenderDrawBlendMode: %s", SDL_GetError());
-        return SDL_APP_FAILURE;
-    }
-
-    return SDL_APP_CONTINUE;
+    return blend_mode_reset(gs, &modes);
 }
 
 /**

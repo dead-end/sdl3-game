@@ -1,6 +1,7 @@
 #include "drawable.h"
 #include "field.h"
 #include "texture.h"
+#include "blend_mode.h"
 
 static SDL_Texture *_texture = NULL;
 
@@ -86,14 +87,16 @@ static SDL_AppResult _fields_render(GameState *gs)
  */
 static SDL_AppResult _init(GameState *gs)
 {
+    SDL_AppResult result;
 
     //
-    // TODO: ??
+    // Switch off the blend mode, this means no alpha value.
     //
-    if (!SDL_SetRenderDrawBlendMode(gs->renderer, SDL_BLENDMODE_NONE))
+    BlendModes modes = {.new = SDL_BLENDMODE_NONE};
+    result = blend_mode_set(gs, &modes);
+    if (result != SDL_APP_CONTINUE)
     {
-        SDL_Log("SDL_SetRenderDrawBlendMode: %s", SDL_GetError());
-        return SDL_APP_FAILURE;
+        return result;
     }
 
     //
@@ -123,7 +126,7 @@ static SDL_AppResult _init(GameState *gs)
     //
     // Do the rendering
     //
-    const SDL_AppResult result = _fields_render(gs);
+    result = _fields_render(gs);
     if (SDL_APP_CONTINUE != result)
     {
         return result;
@@ -138,7 +141,7 @@ static SDL_AppResult _init(GameState *gs)
         return SDL_APP_FAILURE;
     }
 
-    return SDL_APP_CONTINUE;
+    return blend_mode_reset(gs, &modes);
 }
 
 /**
