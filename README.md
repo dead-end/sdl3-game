@@ -43,3 +43,11 @@ source $HOME/Desktop/emsdk/emsdk_env.sh
 
 make clean && make BUILD_TYPE=Debug && make run
 ```
+
+## Website
+
+[https://dead-end.github.io/sdl3-game-web/root/index.html](https://dead-end.github.io/sdl3-game-web/root/index.html)
+
+## Hexagon informations
+
+[https://www.redblobgames.com/grids/hexagons/](https://www.redblobgames.com/grids/hexagons/)
