@@ -5,11 +5,11 @@
 
 Drawable Camera_Create();
 
-Drawable Background_Create();
+Drawable background_create();
 
 Drawable Stars_Create();
 
-Drawable Hexagons_Create();
+Drawable hexagons_create();
 
 Drawable Spaceship_Create();
 

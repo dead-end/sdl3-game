@@ -70,9 +70,9 @@ static SDL_AppResult _init(SDL_Renderer *renderer)
     // TODO: rename lowercase
     // TODO: use pointer
     _state->drawables[0] = Camera_Create();
-    _state->drawables[1] = Background_Create();
+    _state->drawables[1] = background_create();
     _state->drawables[2] = Stars_Create();
-    _state->drawables[3] = Hexagons_Create();
+    _state->drawables[3] = hexagons_create();
     _state->drawables[4] = Highlight_Create();
     _state->drawables[5] = Spaceship_Create();
     _state->drawables[6] = ui_background_create();

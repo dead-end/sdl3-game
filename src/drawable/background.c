@@ -55,6 +55,7 @@ static SDL_AppResult _background_render(GameState *gs)
 /**
  * The function creates the texture.
  */
+// TODO: function texture_create_full(GameState *gs, _texture, render_fct)
 static SDL_AppResult _init(GameState *gs)
 {
     //
@@ -127,14 +128,12 @@ static void _cleanup(GameState *gs)
 /**
  * The function creates the Drawable.
  */
-Drawable Background_Create()
+Drawable background_create()
 {
     SDL_Log("Background: create");
 
     Drawable d = {0};
     d.init = _init;
-    d.event = NULL;
-    d.update = NULL;
     d.render = _render;
     d.cleanup = _cleanup;
     return d;
