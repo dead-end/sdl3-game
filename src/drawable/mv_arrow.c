@@ -138,7 +138,8 @@ static SDL_AppResult _render(GameState *gs)
             dir = 0;
 
             //
-            // TODO: Check if the sequence is actually possible, before we move.
+            // The ui_move checks activates only valid buttons with:
+            // move_seq_valid
             //
             if (!field_neighbor(gs, &field, abs_dir, &field))
             {
