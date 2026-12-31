@@ -1,7 +1,6 @@
 #include "game_state.h"
 #include "screen_manager.h"
 #include "drawable.h"
-#include "ui.h"
 #include "turn_phase.h"
 #include "field.h"
 

@@ -15,6 +15,8 @@ Drawable Spaceship_Create();
 
 Drawable Highlight_Create();
 
+Drawable ui_background_create();
+
 SDL_AppResult drawable_init(GameState *gs, const Drawable drawables[], const size_t num);
 
 SDL_AppResult drawable_enter(GameState *gs, const Drawable drawables[], const size_t num);

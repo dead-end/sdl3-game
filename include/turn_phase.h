@@ -11,6 +11,8 @@ Drawable tp_shooting_create();
 
 Drawable mv_arrow_create();
 
+Drawable ui_move_create();
+
 SDL_AppResult tp_request_advance();
 
 #endif

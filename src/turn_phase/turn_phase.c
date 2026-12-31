@@ -1,7 +1,6 @@
 #include "game_types.h"
 #include "drawable.h"
 #include "turn_phase.h"
-#include "ui.h"
 
 //
 // The structure is needed to be able to use the drawable_XXX functions.
