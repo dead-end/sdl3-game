@@ -3,6 +3,9 @@
 #include "turn_phase.h"
 #include "ui.h"
 
+//
+// The structure is needed to be able to use the drawable_XXX functions.
+//
 typedef struct TP_Drawables
 {
     Drawable *drawables;
@@ -14,6 +17,10 @@ typedef struct TP_Drawables
 //
 static TP_Drawables *_tp_drawables = NULL;
 
+//
+// Used to store the request for advance. We want to advance at the beginning
+// of the update.
+//
 bool _advance = false;
 
 /**
@@ -22,7 +29,6 @@ bool _advance = false;
 SDL_AppResult tp_request_advance()
 {
     _advance = true;
-
     return SDL_APP_CONTINUE;
 }
 
@@ -49,10 +55,85 @@ SDL_AppResult _do_advance(GameState *gs)
 }
 
 /**
+ * Call the init functions of the drawables.
+ */
+static SDL_AppResult _call_init(GameState *gs, TP_Drawables *tp_drawables)
+{
+    SDL_AppResult result;
+
+    for (size_t i = 0; i < TURN_PHASE_COUNT; i++)
+    {
+        result = drawable_init(gs, tp_drawables[i].drawables, tp_drawables[i].num);
+        if (result != SDL_APP_CONTINUE)
+        {
+            return result;
+        }
+    }
+    return SDL_APP_CONTINUE;
+}
+
+/**
+ * The function initializes the planning phase
+ */
+static SDL_AppResult _init_planning(TP_Drawables *tp_drawables)
+{
+    tp_drawables->num = 2;
+    tp_drawables->drawables = SDL_calloc(tp_drawables->num, sizeof(Drawable));
+    if (!tp_drawables->drawables)
+    {
+        SDL_Log("SDL_calloc failed!");
+        return SDL_APP_FAILURE;
+    }
+
+    tp_drawables->drawables[0] = ui_move_create();
+    tp_drawables->drawables[1] = mv_arrow_create();
+
+    return SDL_APP_CONTINUE;
+}
+
+/**
+ * The function initializes the move phase
+ */
+static SDL_AppResult _init_moving(TP_Drawables *tp_drawables)
+{
+    tp_drawables->num = 1;
+    tp_drawables->drawables = SDL_calloc(tp_drawables->num, sizeof(Drawable));
+    if (!tp_drawables->drawables)
+    {
+        SDL_Log("SDL_calloc failed!");
+        return SDL_APP_FAILURE;
+    }
+
+    tp_drawables->drawables[0] = tp_moving_create();
+
+    return SDL_APP_CONTINUE;
+}
+
+/**
+ * The function initializes the shooting phase
+ */
+static SDL_AppResult _init_shooting(TP_Drawables *tp_drawables)
+{
+    tp_drawables->num = 1;
+    tp_drawables->drawables = SDL_calloc(tp_drawables->num, sizeof(Drawable));
+    if (!tp_drawables->drawables)
+    {
+        SDL_Log("SDL_calloc failed!");
+        return SDL_APP_FAILURE;
+    }
+
+    tp_drawables->drawables[0] = tp_shooting_create();
+
+    return SDL_APP_CONTINUE;
+}
+
+/**
  * The init function allocates the drawables for the phases and initializes them.
  */
 static SDL_AppResult _init(GameState *gs)
 {
+    SDL_AppResult result;
+
     _tp_drawables = SDL_calloc(TURN_PHASE_COUNT, sizeof(TP_Drawables));
     if (!_tp_drawables)
     {
@@ -63,61 +144,36 @@ static SDL_AppResult _init(GameState *gs)
     //
     // Planning
     //
-    _tp_drawables[0].num = 2;
-    _tp_drawables[0].drawables = SDL_calloc(_tp_drawables[0].num, sizeof(Drawable));
-    if (!_tp_drawables[0].drawables)
+    result = _init_planning(&_tp_drawables[TURN_PHASE_PLANNING]);
+    if (result != SDL_APP_CONTINUE)
     {
-        SDL_Log("SDL_calloc failed!");
-        return SDL_APP_FAILURE;
+        return result;
     }
-
-    _tp_drawables[0].drawables[0] = ui_move_create();
-    _tp_drawables[0].drawables[1] = mv_arrow_create();
 
     //
     // Moving
     //
-    _tp_drawables[1].num = 1;
-    _tp_drawables[1].drawables = SDL_calloc(_tp_drawables[1].num, sizeof(Drawable));
-    if (!_tp_drawables[1].drawables)
+    result = _init_moving(&_tp_drawables[TURN_PHASE_MOVING]);
+    if (result != SDL_APP_CONTINUE)
     {
-        SDL_Log("SDL_calloc failed!");
-        return SDL_APP_FAILURE;
+        return result;
     }
-
-    _tp_drawables[1].drawables[0] = tp_moving_create();
 
     //
     // Shooting
     //
-    _tp_drawables[2].num = 1;
-    _tp_drawables[2].drawables = SDL_calloc(_tp_drawables[2].num, sizeof(Drawable));
-    if (!_tp_drawables[2].drawables)
+    result = _init_shooting(&_tp_drawables[TURN_PHASE_SHOOTING]);
+    if (result != SDL_APP_CONTINUE)
     {
-        SDL_Log("SDL_calloc failed!");
-        return SDL_APP_FAILURE;
+        return result;
     }
-
-    _tp_drawables[2].drawables[0] = tp_shooting_create();
 
     //
     // Set the current phase
     //
     gs->current_turn_phase = TURN_PHASE_PLANNING;
 
-    //
-    // Call the init functions of the drawables.
-    //
-    SDL_AppResult result;
-    for (size_t i = 0; i < TURN_PHASE_COUNT; i++)
-    {
-        result = drawable_init(gs, _tp_drawables[i].drawables, _tp_drawables[i].num);
-        if (result != SDL_APP_CONTINUE)
-        {
-            return result;
-        }
-    }
-    return SDL_APP_CONTINUE;
+    return _call_init(gs, _tp_drawables);
 }
 
 /**
