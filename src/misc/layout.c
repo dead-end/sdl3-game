@@ -31,3 +31,12 @@ void layout_text_frect(const SDL_FRect *rect, const char *text, const int char_w
     pos->x = rect->x + (rect->w - SDL_strlen(text) * char_w) / 2.0f;
     pos->y = rect->y + (rect->h - char_h) / 2.0f;
 }
+
+/**
+ * The function centers something with a width and height inside a container.
+ */
+void layout_center(const SDL_FRect *container, const float w, const float h, SDL_FPoint *pos)
+{
+    pos->x = (container->w - w) / 2 + container->x;
+    pos->y = (container->h - h) / 2 + container->y;
+}

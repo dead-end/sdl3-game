@@ -18,4 +18,6 @@ void layout_grid_item(const LayoutGrid *grid, const SDL_FPoint *grid_pos, const 
 
 void layout_text_frect(const SDL_FRect *rect, const char *text, const int char_w, const int char_h, SDL_FPoint *pos);
 
+void layout_center(const SDL_FRect *container, const float w, const float h, SDL_FPoint *pos);
+
 #endif
