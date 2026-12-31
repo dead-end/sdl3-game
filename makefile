@@ -42,7 +42,6 @@ SRC_FILES = src/main.c \
             src/move/move_rotate.c \
             src/move/move_seq.c \
             src/turn_phase/turn_phase.c \
-            src/turn_phase/tp_planning.c \
             src/turn_phase/tp_moving.c \
             src/turn_phase/tp_shooting.c \
             src/ui/ui_background.c \

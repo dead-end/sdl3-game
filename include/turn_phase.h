@@ -5,8 +5,6 @@
 
 Drawable turn_phase_create();
 
-Drawable tp_planning_create();
-
 Drawable tp_moving_create();
 
 Drawable tp_shooting_create();
