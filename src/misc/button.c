@@ -1,5 +1,6 @@
 #include <SDL3/SDL.h>
 
+#include "global.h"
 #include "button.h"
 #include "layout.h"
 #include "texture.h"
@@ -32,32 +33,44 @@ const SDL_Color COL_BG_INACTIVE = {
     .r = 255,
 };
 
-const SDL_Color COL_TXT_NORMAL = {
+const SDL_Color COL_TEX_NORMAL = {
     .a = 200,
     .b = 200,
     .g = 200,
     .r = 255,
 };
 
-const SDL_Color COL_TXT_INACTIVE = {
+const SDL_Color COL_TEX_INACTIVE = {
     .a = 150,
     .b = 150,
     .g = 150,
     .r = 255,
 };
 
+//
+// Maximum size of buttons
+//
+#define BTN_W 128
+#define BTN_H 32
+
+//
+// The textures for the buttons
+//
+static SDL_Texture *_tex_normal;
+static SDL_Texture *_tex_heighlight;
+static SDL_Texture *_tex_inactive;
+
 /**
  * The init function creates the textures and stores them in the button context.
  */
-// TODO: Maybe the context should be allocated here.
-SDL_AppResult btn_init_ctx(SDL_Renderer *renderer, const int w, const int h, ButtonCtx *btn_ctx)
+static SDL_AppResult _init(SDL_Renderer *renderer)
 {
     SDL_AppResult result;
 
     //
     // Create the foreground texture
     //
-    result = texture_create_fill(renderer, &btn_ctx->texture_nl, w, h, &COL_BG_NORMAL);
+    result = texture_create_fill(renderer, &_tex_normal, BTN_W, BTN_H, &COL_BG_NORMAL);
     if (result != SDL_APP_CONTINUE)
     {
         return result;
@@ -66,7 +79,7 @@ SDL_AppResult btn_init_ctx(SDL_Renderer *renderer, const int w, const int h, But
     //
     // Create the background texture
     //
-    result = texture_create_fill(renderer, &btn_ctx->texture_hl, w, h, &COL_BG_HIGHLIGHT);
+    result = texture_create_fill(renderer, &_tex_heighlight, BTN_W, BTN_H, &COL_BG_HIGHLIGHT);
     if (result != SDL_APP_CONTINUE)
     {
         return result;
@@ -75,7 +88,7 @@ SDL_AppResult btn_init_ctx(SDL_Renderer *renderer, const int w, const int h, But
     //
     // Create the inactive texture
     //
-    result = texture_create_fill(renderer, &btn_ctx->texture_ia, w, h, &COL_BG_INACTIVE);
+    result = texture_create_fill(renderer, &_tex_inactive, BTN_W, BTN_H, &COL_BG_INACTIVE);
     if (result != SDL_APP_CONTINUE)
     {
         return result;
@@ -87,10 +100,9 @@ SDL_AppResult btn_init_ctx(SDL_Renderer *renderer, const int w, const int h, But
 /**
  * The function initializes the button. It does not set the position.
  */
-void btn_setup(Button *btn, const ButtonCtx *btn_ctx, const char *text, const int w, const int h,
+void btn_setup(Button *btn, const char *text, const int w, const int h,
                BtnCallback *callback, void *data1, void *data2)
 {
-    btn->ctx = btn_ctx;
     btn->data1 = data1;
     btn->data2 = data2;
     btn->text = text;
@@ -98,7 +110,10 @@ void btn_setup(Button *btn, const ButtonCtx *btn_ctx, const char *text, const in
     btn->mouse = false;
     btn->active = true;
 
-    SDL_assert(w <= btn->ctx->texture_nl->w && h <= btn->ctx->texture_nl->h);
+    //
+    // Ensure that the button size is ok.
+    //
+    SDL_assert(w <= BTN_W && h <= BTN_H);
 
     btn->rect.w = w;
     btn->rect.h = h;
@@ -195,13 +210,13 @@ SDL_AppResult btn_render(SDL_Renderer *renderer, const Button *btn)
     //
     if (!btn->active)
     {
-        texture = btn->ctx->texture_ia;
-        col_txt = &COL_TXT_INACTIVE;
+        texture = _tex_inactive;
+        col_txt = &COL_TEX_INACTIVE;
     }
     else
     {
-        texture = btn->mouse ? btn->ctx->texture_hl : btn->ctx->texture_nl;
-        col_txt = &COL_TXT_NORMAL;
+        texture = btn->mouse ? _tex_heighlight : _tex_normal;
+        col_txt = &COL_TEX_NORMAL;
     }
 
     const SDL_FRect src = {
@@ -260,39 +275,44 @@ SDL_AppResult btn_renders(SDL_Renderer *renderer, Button *btns, const size_t num
 /**
  * The function frees the textures.
  */
-void btn_cleanup_ctx(ButtonCtx *btn_ctx)
+static void _cleanup(void)
 {
     SDL_Log("Button cleanup");
-
-    if (!btn_ctx)
-    {
-        return;
-    }
 
     //
     // texture normal
     //
-    if (btn_ctx->texture_nl)
+    if (_tex_normal)
     {
-        SDL_DestroyTexture(btn_ctx->texture_nl);
+        SDL_DestroyTexture(_tex_normal);
     }
-    btn_ctx->texture_nl = NULL;
+    _tex_normal = NULL;
 
     //
     // texture highlight
     //
-    if (btn_ctx->texture_hl)
+    if (_tex_heighlight)
     {
-        SDL_DestroyTexture(btn_ctx->texture_hl);
+        SDL_DestroyTexture(_tex_heighlight);
     }
-    btn_ctx->texture_hl = NULL;
+    _tex_heighlight = NULL;
 
     //
     // texture inactive
     //
-    if (btn_ctx->texture_ia)
+    if (_tex_inactive)
     {
-        SDL_DestroyTexture(btn_ctx->texture_ia);
+        SDL_DestroyTexture(_tex_inactive);
     }
-    btn_ctx->texture_ia = NULL;
+    _tex_inactive = NULL;
+}
+
+Global button_create(void)
+{
+    SDL_Log("Screen manager: create");
+
+    Global s = {0};
+    s.init = _init;
+    s.cleanup = _cleanup;
+    return s;
 }
