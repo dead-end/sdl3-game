@@ -6,6 +6,7 @@
 
 #include "screen_manager.h"
 #include "log.h"
+#include "global.h"
 
 typedef struct
 {
@@ -13,6 +14,10 @@ typedef struct
     SDL_Renderer *renderer;
     uint64_t last_time;
 } AppContext;
+
+#define NUM_GLOBALS 1
+
+static Global _globals[NUM_GLOBALS];
 
 /**
  * The function initializes the application.
@@ -62,7 +67,16 @@ static SDL_AppResult _app_init(AppContext **ctx)
     //
     SDL_SetRenderVSync((*ctx)->renderer, 1);
 
-    sm_init((*ctx)->renderer);
+    //
+    // Register and initialize the globals.
+    //
+    _globals[0] = screen_manager_create();
+
+    SDL_AppResult result = global_init((*ctx)->renderer, _globals, NUM_GLOBALS);
+    if (result != SDL_APP_CONTINUE)
+    {
+        return result;
+    }
 
     (*ctx)->last_time = SDL_GetTicks();
 
@@ -76,6 +90,9 @@ static SDL_AppResult _app_init(AppContext **ctx)
  */
 static void _app_cleanup(AppContext **ctx)
 {
+
+    global_cleanup(_globals, NUM_GLOBALS);
+
     if (ctx && *ctx)
     {
         if ((*ctx)->renderer)
@@ -93,8 +110,6 @@ static void _app_cleanup(AppContext **ctx)
         SDL_free(*ctx);
         *ctx = NULL;
     }
-
-    sm_cleanup();
 
     log_cleanup();
 

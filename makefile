@@ -20,6 +20,7 @@ SRC_FILES = src/main.c \
             src/misc/layout.c \
             src/misc/texture.c \
             src/misc/blend_mode.c \
+            src/misc/global.c \
             src/field/field.c \
             src/field/field_neighbor.c \
             src/field/field_corners.c \

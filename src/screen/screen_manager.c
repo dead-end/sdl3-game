@@ -2,6 +2,7 @@
 
 #include "screen.h"
 #include "screen_manager.h"
+#include "global.h"
 
 /**
  * The struct for the ScreenManager is private.
@@ -123,7 +124,7 @@ SDL_AppResult sm_screen_render()
 /**
  * The function initializes the ScreenManager.
  */
-SDL_AppResult sm_init(SDL_Renderer *renderer)
+static SDL_AppResult _init(SDL_Renderer *renderer)
 {
     //
     // Allocate memory
@@ -151,7 +152,7 @@ SDL_AppResult sm_init(SDL_Renderer *renderer)
 /**
  * The function calls the cleanup function of the screen.
  */
-void sm_cleanup()
+static void _cleanup(void)
 {
     if (!sm)
     {
@@ -169,4 +170,14 @@ void sm_cleanup()
 
     SDL_free(sm);
     sm = NULL;
+}
+
+Global screen_manager_create(void)
+{
+    SDL_Log("Screen manager: create");
+
+    Global s = {0};
+    s.init = _init;
+    s.cleanup = _cleanup;
+    return s;
 }
