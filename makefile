@@ -8,7 +8,7 @@ TARGET = index.html
 BUILD_DIR = build
 
 # C-Standard and Include-Pfad for own headers (-Iinclude)
-CFLAGS = -std=c11 -Iinclude -Wall -Wextra
+CFLAGS = -std=c23 -Iinclude -Wall -Wextra
 
 # Build-Type (Standard: Release. Can be changed with: make BUILD_TYPE=Debug)
 BUILD_TYPE ?= Release
