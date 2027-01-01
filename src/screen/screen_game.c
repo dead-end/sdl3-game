@@ -136,7 +136,7 @@ static SDL_AppResult _render()
 /**
  * Cleanup function to free the screen state.
  */
-static void _cleanup(GameState *gs)
+static void _cleanup()
 {
     SDL_Log("GameScreen: cleanup");
 
@@ -145,7 +145,7 @@ static void _cleanup(GameState *gs)
         return;
     }
 
-    drawable_cleanup(gs, _state->drawables, NUM_DRAWABLES);
+    drawable_cleanup(&_state->gs, _state->drawables, NUM_DRAWABLES);
 
     //
     // The fields are allocated separately
