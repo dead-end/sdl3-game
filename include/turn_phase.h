@@ -13,6 +13,8 @@ Drawable mv_arrow_create();
 
 Drawable ui_move_create();
 
+Drawable ui_targeting_create();
+
 SDL_AppResult tp_request_advance();
 
 #endif

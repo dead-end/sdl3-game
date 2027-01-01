@@ -111,6 +111,24 @@ static SDL_AppResult _init_moving(TP_Drawables *tp_drawables)
 /**
  * The function initializes the shooting phase
  */
+static SDL_AppResult _init_targeting(TP_Drawables *tp_drawables)
+{
+    tp_drawables->num = 1;
+    tp_drawables->drawables = SDL_calloc(tp_drawables->num, sizeof(Drawable));
+    if (!tp_drawables->drawables)
+    {
+        SDL_Log("SDL_calloc failed!");
+        return SDL_APP_FAILURE;
+    }
+
+    tp_drawables->drawables[0] = ui_targeting_create();
+
+    return SDL_APP_CONTINUE;
+}
+
+/**
+ * The function initializes the shooting phase
+ */
 static SDL_AppResult _init_shooting(TP_Drawables *tp_drawables)
 {
     tp_drawables->num = 1;
@@ -153,6 +171,15 @@ static SDL_AppResult _init(GameState *gs)
     // Moving
     //
     result = _init_moving(&_tp_drawables[TURN_PHASE_MOVING]);
+    if (result != SDL_APP_CONTINUE)
+    {
+        return result;
+    }
+
+    //
+    // TARGETING
+    //
+    result = _init_targeting(&_tp_drawables[TURN_PHASE_TARGETING]);
     if (result != SDL_APP_CONTINUE)
     {
         return result;

@@ -46,6 +46,7 @@ SRC_FILES = src/main.c \
             src/turn_phase/tp_shooting.c \
             src/turn_phase/mv_arrow.c \
             src/turn_phase/ui_move.c \
+            src/turn_phase/ui_targeting.c \
 
 # ------------------------------------------------------------------------------
 # WebAssembly & SDL3 Linker-Flags

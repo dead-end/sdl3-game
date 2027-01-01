@@ -71,6 +71,7 @@ typedef enum TurnPhase
 {
     TURN_PHASE_PLANNING = 0,
     TURN_PHASE_MOVING,
+    TURN_PHASE_TARGETING,
     TURN_PHASE_SHOOTING,
     TURN_PHASE_COUNT
 } TurnPhase;
