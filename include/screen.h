@@ -12,9 +12,9 @@ typedef struct Screen
 
     SDL_AppResult (*update)(double delta_time);
 
-    SDL_AppResult (*render)();
+    SDL_AppResult (*render)(void);
 
-    void (*cleanup)();
+    void (*cleanup)(void);
 } Screen;
 
 typedef enum ScreenType
