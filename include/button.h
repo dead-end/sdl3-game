@@ -36,4 +36,6 @@ SDL_AppResult btn_event(SDL_Event *event, Button *btn);
 
 SDL_AppResult btn_events(SDL_Event *event, Button *btns, const size_t num);
 
+void btn_reset(Button *btns, const size_t num);
+
 #endif

@@ -273,6 +273,17 @@ SDL_AppResult btn_renders(SDL_Renderer *renderer, Button *btns, const size_t num
 }
 
 /**
+ * The function resets the mouse flag.
+ */
+void btn_reset(Button *btns, const size_t num)
+{
+    for (size_t i = 0; i < num; i++)
+    {
+        btns[i].mouse = false;
+    }
+}
+
+/**
  * The function frees the textures.
  */
 static void _cleanup(void)

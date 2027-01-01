@@ -55,6 +55,18 @@ static SDL_AppResult _event(GameState *gs, SDL_Event *event)
 }
 
 /**
+ * Reset the buttons.
+ */
+static SDL_AppResult _enter(GameState *gs)
+{
+    (void)gs;
+
+    btn_reset(_buttons, NUM_BTN);
+
+    return SDL_APP_CONTINUE;
+}
+
+/**
  * The function creates the Drawable.
  */
 Drawable ui_targeting_create()
@@ -63,6 +75,7 @@ Drawable ui_targeting_create()
 
     Drawable d = {0};
     d.init = _init;
+    d.enter = _enter;
     d.event = _event;
     d.render = _render;
 
