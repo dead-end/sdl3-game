@@ -15,7 +15,6 @@ typedef struct State
 {
     SDL_Renderer *renderer;
 
-    ButtonCtx btn_ctx;
     Button btn_start;
     Button btn_quit;
 } State;
@@ -59,8 +58,6 @@ static SDL_AppResult _callback(void *data1, void *data2)
  */
 static SDL_AppResult _init(SDL_Renderer *renderer)
 {
-    SDL_AppResult result;
-
     SDL_Log("StartScreen: init");
 
     _state = SDL_calloc(1, sizeof(State));
@@ -73,21 +70,12 @@ static SDL_AppResult _init(SDL_Renderer *renderer)
     _state->renderer = renderer;
 
     //
-    // Initialize the button functions
-    //
-    result = btn_init_ctx(renderer, BTN_W, BTN_H, &_state->btn_ctx);
-    if (result != SDL_APP_CONTINUE)
-    {
-        return result;
-    }
-
-    //
     // Set the buttons
     //
-    btn_setup(&_state->btn_start, &_state->btn_ctx, "Start", BTN_W, BTN_H, _callback, PTR_FROM_INT(BTN_START), NULL);
+    btn_setup(&_state->btn_start, "Start", BTN_W, BTN_H, _callback, PTR_FROM_INT(BTN_START), NULL);
     btn_set_pos(&_state->btn_start, &(SDL_FPoint){100, 10});
 
-    btn_setup(&_state->btn_quit, &_state->btn_ctx, "Quit", BTN_W, BTN_H, _callback, PTR_FROM_INT(BTN_QUIT), NULL);
+    btn_setup(&_state->btn_quit, "Quit", BTN_W, BTN_H, _callback, PTR_FROM_INT(BTN_QUIT), NULL);
     btn_set_pos(&_state->btn_quit, &(SDL_FPoint){100, 100});
 
     return SDL_APP_CONTINUE;
@@ -172,8 +160,6 @@ static void _cleanup()
 
     if (_state)
     {
-        btn_cleanup_ctx(&_state->btn_ctx);
-
         SDL_free(_state);
         _state = NULL;
     }
