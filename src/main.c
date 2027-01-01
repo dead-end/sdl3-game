@@ -15,7 +15,7 @@ typedef struct
     uint64_t last_time;
 } AppContext;
 
-#define NUM_GLOBALS 1
+#define NUM_GLOBALS 2
 
 static Global _globals[NUM_GLOBALS];
 
@@ -71,6 +71,7 @@ static SDL_AppResult _app_init(AppContext **ctx)
     // Register and initialize the globals.
     //
     _globals[0] = screen_manager_create();
+    _globals[1] = button_create();
 
     SDL_AppResult result = global_init((*ctx)->renderer, _globals, NUM_GLOBALS);
     if (result != SDL_APP_CONTINUE)

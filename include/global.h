@@ -16,4 +16,6 @@ void global_cleanup(Global *globals, const size_t num);
 
 Global screen_manager_create(void);
 
+Global button_create(void);
+
 #endif
