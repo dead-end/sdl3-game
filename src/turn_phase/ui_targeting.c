@@ -65,8 +65,10 @@ static SDL_AppResult _event(GameState *gs, SDL_Event *event)
 /**
  * The function frees the memory.
  */
-static void _cleanup()
+static void _cleanup(GameState *gs)
 {
+    (void)gs;
+
     btn_cleanup_ctx(&_btn_ctx);
 }
 
